@@ -1,42 +1,44 @@
 # Penpot adapter
 
 Penpot is an open-source, browser-based design tool, self-hostable, built on SVG and CSS-oriented
-concepts (flex and grid layout). Use this when `design_tool` is `penpot`. This adapter was written from
-general knowledge, not a live session. Verify current Penpot docs and whatever MCP is connected before
-relying on any claim.
+concepts (flex and grid layout). Use this when `design_tool` is `penpot`. Checked against Penpot's
+official docs and MCP source in December 2026 (Penpot 2.20), not in a live session; verify tool names against
+what is connected.
 
 ## Detect
 
 - Repo files: exported `.penpot` files, SVG exports, a tokens JSON file.
 - Brief: URLs on `design.penpot.app` or a self-hosted Penpot host.
-- MCP/API: Penpot has an API, and community MCP servers exist. Use one only if it appears in the
-  session's tool list; read its tool schemas before assuming names.
+- MCP: Penpot ships an official server (help.penpot.app/mcp), remote (`https://<domain>/mcp/stream`) or
+  local (`npx @penpot/mcp@stable`). Documented tools: `high_level_overview`, `penpot_api_info`,
+  `execute_code`, `export_shape`, `import_image`. Community servers use other names, so read the schemas.
 
 ## Capabilities
 
-Typical; verify in session. Depends on the connected server, not on Penpot itself.
+Typical of the official server; verify in session.
 
-- Read system: often yes via API or MCP (tokens, components, styles).
-- Write canvas: depends on the server; some are read-only.
-- Render/screenshot: often via export; verify.
-- Inspect bindings: Penpot's inspect tab shows tokens and CSS; programmatic access varies.
+- Read system: yes, components, styles, tokens, pages, and layers through `execute_code`.
+- Write canvas: yes, through `execute_code`.
+- Render/screenshot: yes, `export_shape` returns PNG or SVG.
+- Inspect bindings: through `execute_code`; Penpot's inspect tab also shows tokens and CSS.
 - Prototype: Penpot has interactions and flows in the app; MCP coverage unknown.
-- Export: SVG, PNG, JPG, PDF from the app.
+- Export: PNG, JPEG, WEBP, SVG, and PDF from the app.
 
 ## Read the system
 
-- Design tokens: Penpot has native tokens, stored in the W3C DTCG format (verify current docs for token
-  types supported and import/export). Prefer the exported tokens JSON when no MCP is connected.
+- Design tokens: Penpot has native tokens, stored in the Design Tokens Community Group (DTCG) format (check
+  current docs for supported token types and import/export). Prefer the exported tokens JSON when no MCP is connected.
 - Components and variants live in the file's assets; library files can be shared across files.
 - Quote token and component names exactly. Aliases (a semantic token pointing at a primitive) resolve to
   the semantic name.
 
 ## Write
 
-If a write-capable server is connected, build with token-bound values, real component instances, and
-layout (flex or grid) rather than fixed positions, per `design-system.md`. Without one, produce a spec
-and an HTML/CSS prototype (`manual.md`) and hand the user the steps to apply it. Penpot's CSS-native model
-makes the code prototype a close fit for the eventual design.
+Call `high_level_overview` first, and look up unfamiliar calls with `penpot_api_info` instead of guessing the
+API. Build with token-bound values, real component instances, and layout (flex or grid) rather than fixed
+positions, per `design-system.md`. Without a connected server, produce a spec and an HTML/CSS prototype
+(`manual.md`) and hand the user the steps to apply it. Penpot's CSS-native model makes the code prototype a
+close fit for the eventual design.
 
 ## Audit
 
@@ -53,4 +55,8 @@ paths; verify.
 
 ## Known quirks
 
-Unverified here. Record what you observe in the session, with the Penpot version.
+From the vendor docs, not reproduced here. Record what you observe, with the Penpot version.
+
+- The MCP works through an open Penpot tab. If calls stop answering, ask the user whether the tab is still
+  open, connected, and awake.
+- The remote server has no access to local files.

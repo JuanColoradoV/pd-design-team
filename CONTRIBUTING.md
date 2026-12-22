@@ -29,7 +29,8 @@ regulated domain is one file in `references/domains/` (copy `_template.md`). Spe
 ## Check your change
 
 ```bash
-python3 scripts/validate.py          # frontmatter, references, leaks
+python3 scripts/validate.py          # frontmatter, references, leaks, versions, README counts
+python3 scripts/doctor.py            # what the agents on this machine actually load
 ```
 
 Then run the eval scenarios for the skills you touched (see `evals/README.md`) on at least one model, and

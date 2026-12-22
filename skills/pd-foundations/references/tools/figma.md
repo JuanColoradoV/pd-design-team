@@ -1,8 +1,8 @@
 # Figma adapter
 
 How the team reads from and writes to Figma through an MCP connection. Use this when `design_tool` in
-`PROJECT.md` is figma. Tool names and behavior below were observed with the Figma desktop MCP; verify
-them against what your connection exposes, since they may have changed.
+`PROJECT.md` is figma. Tool names were checked against Figma's docs and a connected remote server's tool list
+in December 2026; verify them against what your connection exposes, since they change.
 
 ## Detect
 
@@ -11,6 +11,9 @@ them against what your connection exposes, since they may have changed.
 - MCP: Figma tools (`get_design_context`, `get_metadata`, `get_variable_defs`, `get_screenshot`, and a
   write tool such as `use_figma`) in the session's tool list. Names vary by server; check, don't assume.
   If none are connected, use the fallback ladder in `README.md`.
+- Which server: Figma has two, and they differ. The remote one (`https://mcp.figma.com/mcp`) can write and
+  needs a link or node id. The desktop one (local, app open) can also read the current selection but can't
+  write to the canvas. No `use_figma` in the tool list means plan for reading only.
 
 ## Capabilities
 
@@ -19,29 +22,34 @@ Typical; verify in session.
 | Capability | Typical |
 |------------|---------|
 | Read system | yes: variables, styles, components |
-| Write canvas | yes, through the write tool |
+| Write canvas | remote server only, through `use_figma` |
 | Render/screenshot | yes: `get_screenshot` |
 | Inspect bindings | yes: `get_design_context` shows variable bindings and component references |
 | Prototype | limited; verify |
-| Export | images and code references; Code Connect where available |
+| Export | `download_assets` on the remote server; code references; Code Connect where available |
 
 ## Read the system
+
+If `create_session` is in the tool list, call it once with the file key before other file tools and pass the
+returned id as `sessionId` in later calls for the same task.
 
 | Tool | Use for |
 |------|---------|
 | `get_metadata(fileKey, nodeId)` | Structure overview: node ids, names, types, positions, sizes. |
 | `get_design_context(fileKey, nodeId)` | Primary read for a node: reference code, variable bindings, screenshot. Best for "what is this and which tokens does it use." |
-| `get_variable_defs(fileKey, nodeId)` | Token and variable values. |
+| `get_variable_defs(fileKey, nodeId)` | Variables used by that node, not the file's full inventory. |
+| `get_libraries(fileKey)`, `search_design_system(fileKey, queries)` | Libraries on the file, and components, variables, and styles by name. Remote only. Search here before declaring a gap. |
 | `get_screenshot(fileKey, nodeId, maxDimension)` | Visual render, often a short-lived URL to download. Raise `maxDimension` for fine detail. |
 
 From a URL `.../design/:fileKey/:name?node-id=1-2`, take `fileKey` and `nodeId` `1:2`.
 
 ## Write
 
-Write calls (such as `use_figma`) are easy to get subtly wrong. If external Figma skills are available
-in your runtime (for example skills for general Figma writes, creating a file, generating a design,
-building a library, or FigJam diagrams), load the matching one before the call. If they aren't, read
-the tool's own schema and docs first.
+Write calls (such as `use_figma`) are easy to get subtly wrong, so Figma requires its own guidance to be
+loaded first: `figma-use` before `use_figma`, and `figma-design-to-code` before `get_design_context`. Load
+them as skills if your runtime has them, otherwise as MCP resources (`skill://figma/figma-use/SKILL.md`). If
+neither is available, read the tool's own schema first. Those skills cover how to call the tools; this
+contract still decides what gets built.
 
 When writing, bind Figma variables and styles, use the project's semantic text styles, and use real
 component variants (`design-system.md`). If a needed token or variant is missing, stop, flag it to
@@ -86,8 +94,10 @@ uses it and it is available (`pd-handoff`).
 
 ## Known quirks
 
-- `get_variable_defs` returned variables for the layer currently selected in the Figma desktop app, not
-  for an arbitrary node id. On a "nothing selected" error, ask the user to select the relevant tokens
-  frame in Figma, then retry.
-- `get_metadata` with no node id returned only a subset of pages. Drill by a node id taken from the
-  file URL instead of trusting the page list.
+- Desktop server (observed 2026): `get_variable_defs` returned variables for the current selection, not for an
+  arbitrary node id. On a "nothing selected" error, ask the user to select the relevant frame and retry. The
+  remote server takes a node id instead.
+- `get_metadata` with no node id is documented to list the top-level pages, but it once returned only some of
+  them (observed 2026). If a page you expect is missing, use a node id from the file URL.
+- Calls are rate-limited by seat, and View and Collab seats get very few per month (Figma docs, December 2026).
+  On a limit error, say which frames were not audited instead of guessing.

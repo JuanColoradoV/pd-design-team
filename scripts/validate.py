@@ -97,6 +97,7 @@ def main() -> int:
     strict = "--strict" in sys.argv
     denylist = load_denylist()
     skill_dirs = sorted(p for p in SKILLS.iterdir() if p.is_dir())
+    versions: dict[str, str] = {}
     if not skill_dirs:
         errors.append("no skills found under skills/")
 
@@ -125,6 +126,8 @@ def main() -> int:
             warnings.append(f"{rel}: description should start with 'Use when…' (trigger-first)")
         if not fm.get("metadata.version"):
             warnings.append(f"{rel}: no metadata.version")
+        else:
+            versions[str(rel)] = fm["metadata.version"]
         lines = text.count("\n")
         if lines > MAX_SKILL_LINES:
             warnings.append(f"{rel}: {lines} lines (keep SKILL.md at or under {MAX_SKILL_LINES}; move detail to references/)")
@@ -162,6 +165,28 @@ def main() -> int:
         for key in ("name", "description"):
             if not data.get(key) and not (data.get("metadata") or {}).get(key):
                 errors.append(f"{manifest.relative_to(ROOT)}: missing '{key}'")
+
+        rel = str(manifest.relative_to(ROOT))
+        if manifest.name == "plugin.json":
+            versions[rel] = data.get("version", "missing")
+        else:
+            versions[f"{rel} metadata"] = (data.get("metadata") or {}).get("version", "missing")
+            for plugin in data.get("plugins", []):
+                versions[f"{rel} plugin"] = plugin.get("version", "missing")
+
+    if len(set(versions.values())) > 1:
+        usual = max(set(versions.values()), key=list(versions.values()).count)
+        odd = ", ".join(f"{k} ({v})" for k, v in versions.items() if v != usual)
+        errors.append(f"versions disagree: most say {usual}, but {odd}")
+
+    # The scenario and skill counts are quoted in prose, where they go stale silently.
+    scenarios = sum(len(re.findall(r"^## [A-Z]+-\d+", p.read_text(), re.M))
+                    for p in (ROOT / "evals" / "scenarios").glob("*.md"))
+    readme = (ROOT / "README.md").read_text()
+    for count, pattern in ((scenarios, r"(\d+)[- ](?:scenario|escenarios)"), (len(skill_dirs), r"(\d+) skills\b")):
+        for found in re.findall(pattern, readme):
+            if int(found) != count:
+                errors.append(f"README.md: says {found} where the repo has {count} (pattern: {pattern})")
 
     for item in warnings:
         print(f"warning: {item}")

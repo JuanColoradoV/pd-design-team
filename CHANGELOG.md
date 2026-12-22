@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **Install locations.** `install.sh` with no arguments now installs into `~/.claude/skills` and the shared
+  `~/.agents/skills`, and removes its own older installs from `~/.codex/skills` and `~/.gemini/skills`. With
+  `--copy`, the old default made Codex list every skill twice. New `antigravity` target, entries for skills
+  the repo no longer ships are pruned, and `--dir` without a path gives a clear error.
+- **`scripts/doctor.py`.** Read-only check of what each runtime on this machine loads: broken links, old
+  copies (including skills uploaded to claude.ai), missing skills, and duplicates.
+- **Adapters refreshed (December 2026).** Penpot, Sketch, and Framer now have official MCP servers, and their
+  adapters describe them (from docs, not live sessions). Figma: remote and desktop servers told apart,
+  session and required-skill steps, library search. Pencil: `uri` instead of `filePath`, pages, warnings,
+  saving, and SVG export.
+- **Codex 0.176+** hides skill descriptions from the model by default; the README explains what to do.
+- **`validate.py`** fails when versions disagree across manifests and skills, or when the README quotes a
+  wrong skill or scenario count.
 - **Not verified travels to the end.** `pd-handoff` now requires a Not verified section, and
   `pd-design-lead` keeps every recorded limitation in its closing summary, with status unchanged and a
   link to the QA report. Neither may upgrade an untested scope to passed. New evals: LEAD-5 and HAND-3

@@ -1,23 +1,24 @@
 # Framer adapter
 
 Framer is a site and prototype builder: pages, components with variants, styles and color tokens, code
-components written in React, and one-click publishing. Use this when `design_tool` is `framer`. This
-adapter was written from general knowledge, not a live session. Verify current Framer docs and any
-connected MCP.
+components written in React, and one-click publishing. Use this when `design_tool` is `framer`. Checked
+against Framer's official help pages in December 2026, not in a live session. Framer doesn't publish its MCP
+tool names, so read them from the session.
 
 ## Detect
 
 - Repo files: usually none; Framer projects live in Framer. Code components may be exported as `.tsx`.
 - Brief: `framer.com/projects/...` links or a published `*.framer.app` / custom domain site.
-- MCP: availability uncertain; use one only if it appears in the session's tool list. Framer also has a
-  plugin API, which is a separate path from MCP.
+- MCP: Framer runs an official remote server (`https://mcp.framer.com/mcp`, OAuth); the editor can be closed.
+  Ask for the full project link. Older setups may still use the local `@framer/agent` CLI, which Framer is
+  retiring. The plugin API is a separate path.
 
 ## Capabilities
 
 Typical; verify in session.
 
-- Read system: styles and tokens via a connected server or the plugin API; otherwise from the editor.
-- Write canvas: only with a write-capable server or plugin.
+- Read system: yes with the official server or the plugin API; otherwise from the editor.
+- Write canvas: yes with the official server: canvas, components, CMS, and supported project settings.
 - Render/screenshot: the published or preview URL can be screenshotted with a browser tool.
 - Inspect bindings: visible in the editor; programmatic access uncertain.
 - Prototype: native, since Framer pages are the prototype.
@@ -34,6 +35,9 @@ Build with real components and their variants, color and text styles, and stack 
 responsive breakpoints, per `design-system.md`. Because Framer ships what you build, a missing token is a
 real production gap: flag it to `SYSTEM-BACKLOG` before substituting. Code components are the escape hatch
 when a variant does not exist, but they bypass the visual system, so note them as exceptions.
+
+Publishing changes a live site. The server can publish and works with your user's own permissions, so work on a
+branch where the project has them, and publish only when the user asks for it.
 
 ## Audit
 

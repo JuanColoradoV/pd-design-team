@@ -27,7 +27,7 @@ team. It asks what it needs, proposes a plan, and waits for your OK. Then it pro
 - **Design documents** in your repo (`docs/design/`): research synthesis, sitemap and navigation, flows,
   screen specs with every state, copy, visual specs, QA reports, developer handoff.
 - **Screens in your design tool** when the agent has a connection to it (Figma and Pencil today; Penpot,
-  Sketch, and Framer when an MCP server for them is connected), or **coded mocks** built from your real
+  Sketch, and Framer through their official MCP servers, from docs so far), or **coded mocks** built from your real
   components and tokens.
 
 You only run the parts you need. A copy fix goes to one specialist; a new feature might use six.
@@ -80,12 +80,20 @@ cd pd-design-team
 scripts/install.sh            # symlinks into every runtime it finds on this machine
 ```
 
-`install.sh` targets `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills` (shared by Gemini CLI /
-Antigravity and others), and `~/.gemini/skills`. Pass runtimes explicitly (`scripts/install.sh claude
-codex`), install into a project (`--dir ./.claude/skills`), copy instead of link (`--copy`), or remove
+`install.sh` targets `~/.claude/skills` for Claude Code and `~/.agents/skills`, which Codex, Antigravity,
+Gemini CLI, and Cursor share. It also removes its own older installs from `~/.codex/skills` and
+`~/.gemini/skills`, where a second copy can duplicate or hide the current one. The standalone Antigravity IDE
+needs `scripts/install.sh antigravity`. Pass one runtime (`scripts/install.sh claude`), install into a project (`--dir ./.claude/skills`), copy instead of link (`--copy`), or remove
 (`--uninstall`). Symlinks mean one `git pull` updates every runtime.
 
-**Claude Code plugin:**
+**After updating an agent or this repo**, run `python3 scripts/doctor.py`. It reads each runtime's setup and
+reports broken links, old copies, and duplicates, without changing anything.
+
+**Codex 0.176 and later** shows the model skill names without their descriptions, so it may not pick a skill
+on its own. Call skills by name ("use pd-design-lead"), or set `omit_skill_descriptions = false` under
+`[features]` in `~/.codex/config.toml`.
+
+**Claude Code plugin** (use this or `install.sh`, not both, or every skill loads twice):
 
 ```
 /plugin marketplace add JuanColoradoV/pd-design-team
@@ -94,7 +102,8 @@ codex`), install into a project (`--dir ./.claude/skills`), copy instead of link
 
 **Uploaded skills** (e.g. claude.ai): `scripts/package.sh` builds one zip per skill plus an all-in-one
 zip in `dist/`. Every specialist loads `pd-foundations`, so upload it (and `pd-design-lead`) together with
-the specialists you want.
+the specialists you want. Uploads don't update themselves: upload again after each release, because Claude
+Code can load them next to your local copy.
 
 ## Use it
 
@@ -148,9 +157,9 @@ when a tool isn't connected.
 | `code.md` | Design systems in code: tokens, component libraries, Storybook | Used in practice |
 | `manual.md` | No tool connected: screenshots, exports, inspect values | Used in practice |
 | `diagrams.md` | Flows and architecture: Mermaid by default, whiteboards if connected | Used in practice |
-| `penpot.md` | Penpot, including native design tokens | From docs; canvas writes need a Penpot MCP, else falls back to code/manual |
-| `sketch.md` | Sketch libraries, symbols, color variables | From docs; canvas writes need a Sketch MCP, else falls back |
-| `framer.md` | Framer components, styles, code components | From docs; canvas writes need a Framer MCP, else falls back |
+| `penpot.md` | Penpot, including native design tokens | From docs; uses Penpot's official MCP, else falls back to code/manual |
+| `sketch.md` | Sketch libraries, symbols, color variables | From docs; uses Sketch's official MCP, else falls back |
+| `framer.md` | Framer components, styles, code components | From docs; uses Framer's official MCP, else falls back |
 
 Reports from people using the doc-based adapters with a live connection are very welcome.
 
@@ -169,7 +178,7 @@ skills/
     templates/       PROJECT.md, LEARNINGS.md, artifact, INDEX, SYSTEM-BACKLOG, CHANGELOG
   pd-*/SKILL.md      one folder per specialist (some with references/)
 evals/               behavioral scenarios for checking a model against the contract
-scripts/             validate.py · install.sh · package.sh
+scripts/             validate.py · doctor.py · install.sh · package.sh
 ```
 
 ## Contributing
@@ -212,7 +221,7 @@ trabajo real:
   navegación, flujos, specs de pantallas con todos sus estados, textos, specs visuales, reportes de QA y
   handoff para desarrollo.
 - **Pantallas en tu herramienta de diseño** cuando el agente tiene conexión con ella (hoy Figma y Pencil;
-  Penpot, Sketch y Framer cuando hay un servidor MCP conectado), o **mocks en código** hechos con tus
+  Penpot, Sketch y Framer con sus servidores MCP oficiales, por ahora según la documentación), o **mocks en código** hechos con tus
   componentes y tokens reales.
 
 Solo usas las partes que necesitas. Un cambio de texto va a un especialista; una funcionalidad nueva
@@ -228,8 +237,8 @@ puede usar seis.
 
 Figma, código, Pencil y el modo sin herramienta están probados en la práctica (en Pencil, la lectura está
 verificada y la escritura sale de la documentación oficial). Los adaptadores de Penpot, Sketch y Framer
-salen de la documentación: dibujar directo en el canvas necesita un MCP de esa herramienta y, si no lo
-hay, el equipo cae a código o a specs. Agregar una herramienta es copiar `tools/_template.md`.
+salen de la documentación: dibujar directo en el canvas necesita el MCP oficial de esa herramienta y, si no
+está conectado, el equipo cae a código o a specs. Agregar una herramienta es copiar `tools/_template.md`.
 
 ### Míralo funcionando
 
@@ -270,12 +279,20 @@ cd pd-design-team
 scripts/install.sh            # crea symlinks en cada entorno que encuentre en tu máquina
 ```
 
-Instala en `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills` (compartido por Gemini CLI /
-Antigravity y otros) y `~/.gemini/skills`. Puedes elegir entornos (`scripts/install.sh claude codex`),
-instalar en un proyecto (`--dir ./.claude/skills`), copiar en vez de enlazar (`--copy`) o desinstalar
+Instala en `~/.claude/skills` para Claude Code y en `~/.agents/skills`, que comparten Codex, Antigravity,
+Gemini CLI y Cursor. También quita sus instalaciones anteriores de `~/.codex/skills` y `~/.gemini/skills`,
+donde una segunda copia puede duplicar o tapar la actual. El IDE independiente de Antigravity necesita
+`scripts/install.sh antigravity`. Puedes elegir un solo entorno (`scripts/install.sh claude`), instalar en un proyecto (`--dir ./.claude/skills`), copiar en vez de enlazar (`--copy`) o desinstalar
 (`--uninstall`). Con symlinks, un `git pull` actualiza todos los entornos a la vez.
 
-**Plugin de Claude Code:**
+**Después de actualizar un agente o este repo**, corre `python3 scripts/doctor.py`. Revisa cada entorno y
+avisa si hay enlaces rotos, copias viejas o duplicados, sin cambiar nada.
+
+**Codex 0.176 en adelante** le muestra al modelo los nombres de las skills sin sus descripciones, así que
+puede no elegirlas por su cuenta. Llámalas por nombre ("usa pd-design-lead") o pon
+`omit_skill_descriptions = false` en `[features]` de `~/.codex/config.toml`.
+
+**Plugin de Claude Code** (usa esto o `install.sh`, no ambos, o cada skill carga dos veces):
 
 ```
 /plugin marketplace add JuanColoradoV/pd-design-team
@@ -284,7 +301,8 @@ instalar en un proyecto (`--dir ./.claude/skills`), copiar en vez de enlazar (`-
 
 **Skills subidas** (por ejemplo en claude.ai): `scripts/package.sh` genera un zip por skill y uno con
 todo en `dist/`. Todos los especialistas cargan `pd-foundations`, así que súbelo (junto con
-`pd-design-lead`) con los especialistas que quieras.
+`pd-design-lead`) con los especialistas que quieras. Lo que subes no se actualiza solo: vuelve a subirlo
+en cada versión, porque Claude Code puede cargarlo junto a tu copia local.
 
 ### Cómo usarlo
 

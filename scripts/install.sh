@@ -2,14 +2,19 @@
 # Install the pd-* skills into one or more agent runtimes.
 #
 #   scripts/install.sh                          # symlink into every runtime found on this machine
-#   scripts/install.sh claude codex             # only these runtimes
+#   scripts/install.sh claude                   # only this runtime
 #   scripts/install.sh --copy agents            # copy instead of symlink
 #   scripts/install.sh --dir ./.claude/skills   # a custom (e.g. project-level) skills dir
 #   scripts/install.sh --uninstall              # remove only what this script installed
 #
-# Runtimes:  claude → ~/.claude/skills   codex → ~/.codex/skills
-#            agents → ~/.agents/skills   (shared dir read by Gemini CLI / Antigravity and other agents)
-#            gemini → ~/.gemini/skills
+# Runtimes:  claude      → ~/.claude/skills
+#            agents      → ~/.agents/skills  (shared: Codex, Antigravity, Gemini CLI, Cursor)
+#            antigravity → ~/.gemini/config/skills  (only for the standalone Antigravity IDE)
+#            codex, gemini → ~/.codex/skills, ~/.gemini/skills  (older locations, only if you ask)
+#
+# With no runtime named, it installs into claude and agents, and removes its own older installs from
+# ~/.codex/skills and ~/.gemini/skills: those tools read ~/.agents/skills now, and a second copy can show up
+# as a duplicate or hide the current one.
 #
 # Symlinks are the default: edit the repo once and every runtime sees the change.
 # Anything already at a skill's path that this script didn't install (a folder, a copy, a link to
@@ -32,6 +37,7 @@ runtime_dir() {
     codex)  echo "$HOME/.codex/skills" ;;
     agents) echo "$HOME/.agents/skills" ;;
     gemini) echo "$HOME/.gemini/skills" ;;
+    antigravity) echo "$HOME/.gemini/config/skills" ;;
   esac
 }
 
@@ -66,18 +72,26 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --copy) MODE=copy ;;
     --uninstall) UNINSTALL=1 ;;
-    --dir) shift; TARGETS+=("dir:$1") ;;
-    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
-    claude|codex|agents|gemini) TARGETS+=("$1") ;;
+    --dir)
+      [[ $# -ge 2 && -n "$2" ]] || { echo "--dir needs a path" >&2; exit 2; }
+      shift; TARGETS+=("dir:$1") ;;
+    -h|--help) awk 'NR>1 && /^#/ {print; next} NR>1 {exit}' "$0"; exit 0 ;;
+    claude|codex|agents|gemini|antigravity) TARGETS+=("$1") ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
   shift
 done
 
+RETIRED=()
 if [[ ${#TARGETS[@]} -eq 0 ]]; then
-  for rt in claude codex agents gemini; do
-    if [[ -d "$(dirname "$(runtime_dir "$rt")")" ]]; then TARGETS+=("$rt"); fi
-  done
+  if [[ $UNINSTALL -eq 1 ]]; then
+    TARGETS=(claude agents codex gemini antigravity)
+  else
+    if [[ -d "$HOME/.claude" ]]; then TARGETS+=(claude); fi
+    for d in .agents .codex .gemini .cursor; do
+      if [[ -d "$HOME/$d" ]]; then TARGETS+=(agents); RETIRED=(codex gemini); break; fi
+    done
+  fi
 fi
 if [[ ${#TARGETS[@]} -eq 0 ]]; then
   echo "No agent runtimes found. Pass one explicitly or use --dir." >&2
@@ -98,6 +112,13 @@ for target in "${TARGETS[@]}"; do
   [[ $UNINSTALL -eq 1 && ! -d "$dest" ]] && { echo "$dest: nothing installed"; continue; }
   mkdir -p "$dest"
   done_count=0; skipped=0
+  # Drop our own entries for skills this repo no longer ships.
+  for path in "$dest"/pd-*; do
+    name="$(basename "$path")"
+    if [[ ! -d "$SRC/$name" ]] && owned "$path" "$name"; then
+      rm -rf "$path"; echo "  removed $path (no longer part of this repo)"
+    fi
+  done
   for skill in "$SRC"/pd-*/; do
     name="$(basename "$skill")"
     path="$dest/$name"
@@ -121,8 +142,20 @@ for target in "${TARGETS[@]}"; do
     done_count=$((done_count+1))
   done
   if [[ $UNINSTALL -eq 1 ]]; then
-    echo "$dest: removed $done_count skills${skipped:+, left $skipped untouched}"
+    echo "$dest: removed $done_count skills, left $skipped untouched"
   else
     if [[ $MODE == link ]]; then verb=linked; else verb=copied; fi; echo "$dest: $verb $done_count skills"
   fi
+done
+
+# Runs after the installs above succeeded, so no runtime is left without the skills.
+for rt in ${RETIRED[@]+"${RETIRED[@]}"}; do
+  dest="$(runtime_dir "$rt")"; removed=0
+  [[ -d "$dest" ]] || continue
+  dest="$(canonical "$dest")"
+  [[ "$dest" == "$(canonical "$(runtime_dir agents)")" ]] && continue
+  for path in "$dest"/pd-*; do
+    if owned "$path" "$(basename "$path")"; then rm -rf "$path"; removed=$((removed+1)); fi
+  done
+  if [[ $removed -gt 0 ]]; then echo "$dest: removed $removed older installs (now read from ~/.agents/skills)"; fi
 done
