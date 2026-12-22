@@ -1,9 +1,8 @@
 ---
 name: pd-responsive
 description: >-
-  Use when a design must work across screen sizes, devices, or platforms: responsive breakpoints, fluid
-  layouts, adaptive component behavior, touch targets, density, and platform conventions (web, mobile
-  web, iOS, Android, native apps). Consumes the design; binds to the live system. Part of the pd-* design team.
+  Use when a design must work across screen sizes, devices, or platforms: breakpoints, fluid layout,
+  adaptive components, touch targets, density, iOS and Android conventions.
 metadata:
   team: product-design
   role: responsive
@@ -22,8 +21,9 @@ and with what input.
 ## Before you start
 
 - Load `pd-foundations`: `design-system.md`, `accessibility.md` (targets, zoom/reflow), `principles.md`.
-- Read `docs/design/PROJECT.md` (`platforms`, `users`, `design_system`). If it is missing, proceed with
-  defaults recorded as assumptions, or ask `pd-design-lead`.
+- Read `docs/design/PROJECT.md` (`platforms`, `users`, `design_system`). If it is missing, follow
+  `pd-foundations`: `pd-design-lead` first for a new product, feature, or flow; stated defaults for a
+  small fix.
 - Read the upstream `*-design-*.md` (required) and `*-flows-*.md` (optional).
 
 ## When to use

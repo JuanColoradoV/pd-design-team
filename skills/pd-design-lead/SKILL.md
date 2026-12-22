@@ -1,9 +1,8 @@
 ---
 name: pd-design-lead
 description: >-
-  Use when a product-design request spans more than one discipline, when it's unclear which pd-* skill
-  applies, when starting design work on a new project, or when running a design effort end-to-end
-  (research through QA and handoff). Start here for any non-trivial design task.
+  Use when starting any non-trivial product-design task: a new product or project, a feature or flow to
+  design, work that spans several disciplines, or when it's unclear which pd-* skill applies.
 metadata:
   team: product-design
   role: orchestrator
@@ -27,11 +26,11 @@ left, and confirm. Every specialist depends on it. Paths below are relative to `
 
 ## When to use
 
-- The request touches two or more disciplines ("design the onboarding flow").
-- It's unclear which specialist applies.
-- An end-to-end effort needs coordinating and tracking.
+- The request touches two or more disciplines, or it's unclear which specialist applies.
+- The product is new or has no `PROJECT.md`, even if the request names one discipline ("design a booking
+  flow"): every later artifact builds on the profile and a short plan.
 
-**Not for:** requests that map cleanly to one discipline. "Fix this error message" goes straight to
+**Not for:** small requests that map cleanly to one discipline. "Fix this error message" goes straight to
 `pd-ux-writing`; the lead is for coordination, not ceremony.
 
 ## Process
@@ -57,11 +56,12 @@ left, and confirm. Every specialist depends on it. Paths below are relative to `
    the artifact header. Check that each specialist read its inputs and wrote its output.
 6. **Close.** For efforts that produce screens, mocks, or a built UI, run `pd-ux-qa` before calling
    anything done. For artifact-only efforts (research, architecture, flows), review each artifact against
-   its skill's Common mistakes and `principles.md`, and have `pd-ux-qa` run a heuristic pass on flows
-   when they exist. Make sure every flagged design-system gap
-   reached `SYSTEM-BACKLOG.md`. Summarize what was produced, what's open, and what needs the user.
-   Keep every limitation a specialist recorded, status unchanged, in a visible "Not verified" list
-   linked to its source artifact; never restate an untested scope as passed.
+   its skill's Common mistakes and `principles.md`, and have `pd-ux-qa` run a heuristic pass on any flows.
+   Check that every design-system gap reached `SYSTEM-BACKLOG.md`. Summarize what was produced, what's open,
+   and what needs the user.
+   In that reply, and whenever you're asked if the work is ready, quote the QA sign-off as written and put a
+   "Not verified" heading near the top listing every limitation a specialist recorded, status unchanged, each
+   with its source file path. The user decides from this message, so never restate untested scope as passed.
 7. **Retro.** Group QA findings and user corrections by root cause and update `LEARNINGS.md` — add new
    rules, retire wrong ones. Note anything that looks like a flaw in a skill itself as a proposed upstream
    fix rather than editing installed skills (`adaptation.md`).

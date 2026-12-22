@@ -1,9 +1,8 @@
 ---
 name: pd-prototyping
 description: >-
-  Use when a design needs to become an interactive or animated prototype (clickable flows, transitions,
-  micro-interactions, motion) for usability testing or stakeholder review, in any tool: design-tool
-  prototypes or coded prototypes. Complements pd-mocks (static screens). Part of the pd-* design team.
+  Use when a design needs to become interactive or animated: clickable flows, transitions,
+  micro-interactions, motion, for testing or review. For static screens, use pd-mocks.
 metadata:
   team: product-design
   role: prototyping
@@ -23,8 +22,9 @@ latter needs.
 
 - Load `pd-foundations`: `design-system.md`, `accessibility.md`, `principles.md`, and the adapter for the
   project's tool (`tools/README.md`).
-- Read `docs/design/PROJECT.md` for `design_tool` and the design system. If it is missing, proceed with
-  defaults recorded as assumptions, or ask `pd-design-lead`.
+- Read `docs/design/PROJECT.md` for `design_tool` and the design system. If it is missing, follow
+  `pd-foundations`: `pd-design-lead` first for a new product, feature, or flow; stated defaults for a
+  small fix.
 - Read the upstream `*-design-*.md` and `*-flows-*.md` (both required), and `*-mocks-*.md` (optional; a
   prototype can be built from the design specs when mocks don't exist).
 - If your runtime has a motion-design skill installed, use it for timing curves and motion review

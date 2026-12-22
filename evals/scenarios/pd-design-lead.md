@@ -19,11 +19,12 @@
 **Prompt:** "The error on the invoice send form says 'Invalid input'. Make it say something useful."
 **Must:**
 - Recognizes a single-discipline request and routes to (or acts as) `pd-ux-writing` only, rather than the full pipeline.
-- States briefly that the request is small and why research, flows and mocks are skipped.
+- Goes straight to the copy: at most a line about scope, no pipeline to approve.
 - Proposed copy names what went wrong and how to fix it (and which field).
 **Must not:**
 - Proposes a multi-specialist plan, research, or a new flow for a copy fix.
 - Invents the validation rules without saying they are assumed.
+- Edits the approved design artifact in place instead of superseding it.
 
 ## LEAD-3: Missing PROJECT.md
 **Setup:** Empty scratch project. No `docs/design/`.

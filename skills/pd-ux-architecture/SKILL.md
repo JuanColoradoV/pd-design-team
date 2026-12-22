@@ -1,9 +1,8 @@
 ---
 name: pd-ux-architecture
 description: >-
-  Use when a product's content, objects, or navigation need explicit structure: content modeling,
-  taxonomy, sitemaps, navigation systems, and findability. Defines the nodes and entities of a product;
-  sits between research and flows. Part of the pd-* design team.
+  Use when content, objects, or navigation need structure: content model, taxonomy, sitemap, navigation
+  system, findability. For the paths users take through it, use pd-ux-flows.
 metadata:
   team: product-design
   role: ux-architecture
@@ -21,8 +20,8 @@ labels for the same thing, and users who cannot find what already exists.
 ## Before you start
 
 1. Load `pd-foundations`: `principles.md`, `accessibility.md`, `handoff-protocol.md`.
-2. Read `docs/design/PROJECT.md`. If it is missing, proceed with defaults and record them as assumptions,
-   or ask `pd-design-lead` to set it up.
+2. Read `docs/design/PROJECT.md`. If it is missing, follow `pd-foundations`: `pd-design-lead` first for a
+   new product, feature, or flow; stated defaults for a small fix.
 3. Read the upstream research artifact (`*-research-*.md`) and the requirement from the tracker named in
    `PROJECT.md` (see `integrations.md`). Research is replaceable by stated assumptions if the user
    accepts that; list them in your artifact.

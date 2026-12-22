@@ -35,8 +35,9 @@ The template, `templates/PROJECT.md`, is canonical for the shape: nested keys su
 
 ## When it's missing
 
-A specialist invoked on its own doesn't block on the profile. It proceeds with these defaults and lists
-them under **Assumptions** in its artifact so the user can correct them:
+For a new product, a feature, or a flow, load `pd-design-lead` first: it creates the profile with the user
+and agrees a plan. For a small fix, or when the user says to go ahead without one, a specialist doesn't block
+on the profile. It proceeds with these defaults and lists them under **Assumptions** in its artifact so the user can correct them:
 
 - `design_system.source: none` until one is found — if the repo has tokens or a component library, use
   those and say so

@@ -1,10 +1,8 @@
 ---
 name: pd-ux-qa
 description: >-
-  Use before declaring any design effort done, or to audit existing work: usability heuristic evaluation,
-  accessibility audit (WCAG level from the project profile), regulatory UI review when a compliance
-  regime is active, design-vs-spec QA against acceptance criteria, and rendered-output audits. Produces
-  findings rated by severity. The team's quality gate. Part of the pd-* design team.
+  Use before calling design work done, or to audit existing UI: usability heuristics, accessibility
+  (WCAG), compliance, design-vs-spec checks. Reports findings by severity.
 metadata:
   team: product-design
   role: ux-qa
@@ -24,9 +22,9 @@ Report findings by severity. Work is done when findings are resolved or explicit
 - Load `pd-foundations`: `compliance.md` (pillars, severity scale, honest claims), `accessibility.md`,
   `principles.md`, `project-profile.md`, and the adapter for the project's design tool
   (`tools/README.md`).
-- Read `docs/design/PROJECT.md`. Note the accessibility target (`compliance.accessibility`, default WCAG 2.2 AA), any
-  regulatory regimes, and the domain packs. If it is missing, proceed with defaults, record them as
-  assumptions in the artifact, or ask `pd-design-lead`.
+- Read `docs/design/PROJECT.md`. Note the accessibility target (`compliance.accessibility`, default WCAG
+  2.2 AA), any regulatory regimes, and the domain packs. If it is missing, follow `pd-foundations`:
+  `pd-design-lead` first for a new product, feature, or flow; stated defaults for a small fix.
 - Read the design artifact and the built UI or mocks (both required), plus every other upstream artifact
   that exists (optional); QA records which it had and which it lacked.
 

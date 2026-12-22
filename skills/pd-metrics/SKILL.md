@@ -1,10 +1,8 @@
 ---
 name: pd-metrics
 description: >-
-  Use when defining how to measure a design's success, or evaluating its impact after ship: success
-  metrics, HEART / Goal-Signal-Metric, task-based metrics, analytics event and instrumentation specs,
-  guardrail metrics, and honest result-reading from the project's analytics source. Closes the loop
-  research opens. Part of the pd-* design team.
+  Use when defining or reading a design's success: metrics, HEART, Goal-Signal-Metric, event and
+  instrumentation specs, guardrails, and impact after launch.
 metadata:
   team: product-design
   role: metrics
@@ -24,8 +22,8 @@ failure this skill can produce, so targets stay hypotheses until data confirms t
 - Load `pd-foundations`: `working-agreement.md` (honesty), `principles.md`, `integrations.md`
   (tracker goals, analytics source), `project-profile.md`.
 - Read `docs/design/PROJECT.md` for the `analytics` source (Amplitude, Mixpanel, PostHog, GA4, or none)
-  and the requirements tracker. If missing, proceed with defaults recorded as assumptions, or ask
-  `pd-design-lead`.
+  and the requirements tracker. If it is missing, follow `pd-foundations`: `pd-design-lead` first for a
+  new product, feature, or flow; stated defaults for a small fix.
 - Read upstream `*-design-*.md` (required) and `*-research-*.md` (goals). Research may be replaced by
   goals from the requirement, stated as assumptions.
 

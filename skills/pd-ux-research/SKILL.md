@@ -1,10 +1,8 @@
 ---
 name: pd-ux-research
 description: >-
-  Use when the problem space or users aren't well understood, when assumptions need validating, or when a
-  design effort should start from evidence. Covers discovery, interview and survey design, usability
-  findings, synthesis, personas, jobs-to-be-done, opportunity framing, and competitive or heuristic
-  review. Usually the first step of a design effort. Part of the pd-* design team.
+  Use when users or the problem aren't well understood: discovery, interviews, surveys, usability
+  findings, synthesis, personas, jobs-to-be-done, opportunities, competitive review.
 metadata:
   team: product-design
   role: ux-research
@@ -23,8 +21,8 @@ source stays an assumption.
 
 1. Load `pd-foundations`: `working-agreement.md` (honesty), `principles.md`, `handoff-protocol.md`,
    `integrations.md`.
-2. Read `docs/design/PROJECT.md`. If it is missing, proceed with defaults and record them as assumptions
-   in your artifact, or ask `pd-design-lead` to set it up.
+2. Read `docs/design/PROJECT.md`. If it is missing, follow `pd-foundations`: `pd-design-lead` first for a
+   new product, feature, or flow; stated defaults for a small fix.
 3. Pull the requirement from the requirements tracker named in `PROJECT.md` (see `integrations.md`), and
    read any prior research artifacts (optional) so you reuse rather than redo.
 

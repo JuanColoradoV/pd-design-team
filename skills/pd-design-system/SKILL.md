@@ -1,10 +1,8 @@
 ---
 name: pd-design-system
 description: >-
-  Use when translating a design into concrete design-system parts: choosing the exact type styles,
-  color/spacing tokens, and component variants from the project's live system (Figma, Penpot, Pencil,
-  code-based, or other) and verifying every name binds to something real. Consumes the system; to grow or change it,
-  use pd-design-system-ops.
+  Use when mapping a design to real design-system parts: exact type styles, tokens, and component variants
+  from the live system. To add or change parts, use pd-design-system-ops.
 metadata:
   team: product-design
   role: design-system-consumer
@@ -24,8 +22,9 @@ parts are flagged for `pd-design-system-ops`.
 
 - Load `pd-foundations`: `design-system.md`, and the adapter for the declared tool (`tools/README.md`).
 - Read `docs/design/PROJECT.md`: `design_system` (where the live system is), `conventions` (its naming),
-  and `design_tool`. If missing, proceed with defaults recorded as assumptions, or ask `pd-design-lead`.
-  Backlog and artifact paths below are relative to `artifacts_dir`.
+  and `design_tool`. If it is missing, follow `pd-foundations`: `pd-design-lead` first for a new product,
+  feature, or flow; stated defaults for a small fix. Backlog and artifact paths below are relative to
+  `artifacts_dir`.
 - Read the upstream `*-design-*.md` and `*-visual-*.md` (both required; if absent, route back through
   `pd-design-lead`).
 

@@ -1,10 +1,8 @@
 ---
 name: pd-ux-design
 description: >-
-  Use when screens or interactions need to be designed or redesigned: wireframes, layout, visual
-  hierarchy, interaction design, component composition, screen specs, and the full set of states
-  (default, loading, empty, error, success, partial, disabled). Consumes flows and binds to the live
-  design system. Part of the pd-* design team.
+  Use when screens or interactions need designing or redesigning: wireframes, layout, hierarchy,
+  interaction, screen specs, and every state (loading, empty, error, success, disabled).
 metadata:
   team: product-design
   role: ux-design
@@ -23,7 +21,8 @@ component or token produces work that cannot be built or verified, so flag the g
 
 1. Load `pd-foundations`: `principles.md`, `accessibility.md`, `design-system.md`, `handoff-protocol.md`.
 2. Read `docs/design/PROJECT.md` (design system location, naming conventions, design tool). If it is
-   missing, proceed with defaults and record them as assumptions, or ask `pd-design-lead` to set it up.
+   missing, follow `pd-foundations`: `pd-design-lead` first for a new product, feature, or flow; stated
+   defaults for a small fix.
 3. Read the upstream flows artifact (`*-flows-*.md`), plus research and architecture if present
    (architecture is optional). Flows and research may be replaced by stated assumptions when the user
    accepts that, as for a single screen; list them in your artifact. Pull the requirement from the

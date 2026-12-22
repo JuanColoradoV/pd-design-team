@@ -1,10 +1,8 @@
 ---
 name: pd-handoff
 description: >-
-  Use when finished, QA-passed designs need to become engineering-ready: developer handoff specs,
-  redlines and measurements, states and interaction notes, asset export, design-token-to-code mapping,
-  and component-to-code mapping (with the design tool's code-mapping feature where available). The design-to-build bridge.
-  Links work back to its requirement in the tracker. Part of the pd-* design team.
+  Use when finished designs go to engineering: developer handoff specs, measurements, states, asset
+  export, token-to-code and component-to-code mapping, open and untested items.
 metadata:
   team: product-design
   role: handoff
@@ -23,8 +21,9 @@ values, because names survive a theme change and values do not.
 
 - Load `pd-foundations`: `design-system.md`, `accessibility.md`, `compliance.md`, `integrations.md`,
   `handoff-protocol.md`, `project-profile.md`, and the adapter for the project's design tool (`tools/README.md`).
-- Read `docs/design/PROJECT.md` (design system location, design tool, requirements tracker). If missing,
-  proceed with defaults recorded as assumptions, or ask `pd-design-lead`.
+- Read `docs/design/PROJECT.md` (design system location, design tool, requirements tracker). If it is
+  missing, follow `pd-foundations`: `pd-design-lead` first for a new product, feature, or flow; stated
+  defaults for a small fix.
 - Read upstream `*-design-*.md`, `*-content-*.md`, `*-visual-*.md`, `*-components-*.md`, `*-mocks-*.md`,
   and `*-qa-*.md` (all required; if one is missing, route back through `pd-design-lead`), plus
   `*-responsive-*.md` and `*-prototype-*.md` (optional) when they exist.

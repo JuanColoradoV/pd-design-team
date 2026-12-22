@@ -1,9 +1,8 @@
 ---
 name: pd-mocks
 description: >-
-  Use when building mockups or screens in the project's design tool (Figma, Penpot, Pencil, Sketch, Framer, or real code
-  components / an HTML prototype) from finished design, content, visual, and component specs, bound to
-  the live design system. Also use right after creating a batch of frames or screens. Part of the pd-* design team.
+  Use when building mockups or screens in the design tool (Figma, Pencil, Penpot, Sketch, Framer) or in
+  code from finished specs, and right after creating frames, to audit them.
 metadata:
   team: product-design
   role: mocks
@@ -23,8 +22,9 @@ mock look finished while hiding the gaps that engineering will hit later.
 
 - Load `pd-foundations`: `design-system.md`, `accessibility.md`, `compliance.md`, and the adapter for
   the project's tool (`tools/README.md`).
-- Read `docs/design/PROJECT.md` for `design_tool` and `design_system`. If it is missing, proceed with
-  defaults recorded as assumptions in your artifact, or ask `pd-design-lead`.
+- Read `docs/design/PROJECT.md` for `design_tool` and `design_system`. If it is missing, follow
+  `pd-foundations`: `pd-design-lead` first for a new product, feature, or flow; stated defaults for a
+  small fix.
 - Read the upstream artifacts for the fidelity you're building. **Wireframe (lo-fi) mocks** need only
   `*-design-*.md`; use neutral placeholders and label the frames lo-fi. **High-fidelity mocks** need
   `*-design-*.md`, `*-content-*.md`, `*-visual-*.md`, and `*-components-*.md`; if one is missing, route

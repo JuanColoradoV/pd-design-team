@@ -1,9 +1,8 @@
 ---
 name: pd-visual-design
 description: >-
-  Use when a design needs visual treatment: applying typography, color, spacing, hierarchy, elevation,
-  radius, and brand expression through the project's design-system tokens, or when a screen needs a
-  restyle, contrast fix, or hierarchy repair. Consumes the design; runs in parallel with writing.
+  Use when a design needs visual treatment or a restyle: typography, color, spacing, elevation, brand
+  expression through design tokens, contrast fixes, or hierarchy repair.
 metadata:
   team: product-design
   role: visual-design
@@ -23,8 +22,9 @@ the design consistent, themeable, and traceable to code.
 - Load `pd-foundations`: `design-system.md` (the bind-to-the-live-system contract), `accessibility.md`
   (contrast), `principles.md`. For reading the system see the adapter for the project's design tool
   (`tools/README.md`), as `PROJECT.md` declares.
-- Read `docs/design/PROJECT.md` (`design_system`, `design_tool`, `compliance.accessibility`). If missing,
-  proceed with defaults (WCAG 2.2 AA, no system) recorded as assumptions, or ask `pd-design-lead`.
+- Read `docs/design/PROJECT.md` (`design_system`, `design_tool`, `compliance.accessibility`). If it is
+  missing, follow `pd-foundations`: `pd-design-lead` first for a new product, feature, or flow; stated
+  defaults (WCAG 2.2 AA, no system) for a small fix.
 - Read the upstream `*-design-*.md` (required), and `*-content-*.md` (optional) if writing has produced
   one.
 

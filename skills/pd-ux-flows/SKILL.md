@@ -1,10 +1,8 @@
 ---
 name: pd-ux-flows
 description: >-
-  Use when an experience spans multiple steps or screens and needs structure: mapping user flows, task
-  flows, journey maps, and state and decision logic. Sits between research (or pd-ux-architecture) and
-  screen design. For content structure, taxonomy, sitemaps, or navigation models, use pd-ux-architecture
-  instead. Part of the pd-* design team.
+  Use when an experience spans several steps or screens: user flows, task flows, journey maps, state and
+  decision logic. For sitemaps or navigation, use pd-ux-architecture.
 metadata:
   team: product-design
   role: ux-flows
@@ -22,8 +20,8 @@ and missing states while they are still cheap to fix.
 ## Before you start
 
 1. Load `pd-foundations`: `principles.md`, `accessibility.md`, `handoff-protocol.md`.
-2. Read `docs/design/PROJECT.md`. If it is missing, proceed with defaults and record them as assumptions,
-   or ask `pd-design-lead` to set it up.
+2. Read `docs/design/PROJECT.md`. If it is missing, follow `pd-foundations`: `pd-design-lead` first for a
+   new product, feature, or flow; stated defaults for a small fix.
 3. Read the upstream research artifact (`*-research-*.md`), which the user may waive in favor of stated
    assumptions, and the architecture artifact (optional) if content or navigation structure has been
    defined. Pull the requirement from the tracker named in `PROJECT.md` (see `integrations.md`).

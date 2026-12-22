@@ -1,9 +1,8 @@
 ---
 name: pd-foundations
 description: >-
-  Use when starting or contributing to any product-design task handled by a pd-* skill (research,
-  architecture, flows, screens, copy, visual, design system, mocks, prototypes, QA, handoff, metrics).
-  Holds the shared contract every specialist works against. Load it before any other pd-* skill.
+  Use when any other pd-* skill is about to run: this is the shared contract they all load first (project
+  profile, artifacts, accessibility, honesty rules, design-tool adapters).
 metadata:
   team: product-design
   role: foundations
@@ -28,14 +27,18 @@ which references and tool adapters below are relevant. The profile stays at that
 already keeps one elsewhere); every other path in the contract (index, learnings, artifacts) is relative
 to its `artifacts_dir`, default `docs/design/`.
 
-If it doesn't exist, `pd-design-lead` creates it from `templates/PROJECT.md` with the user. A specialist
-invoked alone proceeds with the defaults in `references/project-profile.md` and records them as
-assumptions in its artifact.
+If it doesn't exist, the size of the request decides. For a new product, a feature, or a flow, load
+`pd-design-lead` before writing any artifact: it asks a few short questions, creates the profile from
+`templates/PROJECT.md`, and agrees a plan. For a small fix (a string, a contrast value, one component), or
+when the user says to go ahead without a profile, continue with the defaults in
+`references/project-profile.md` and record them as assumptions.
 
 Then read the entries for your discipline in `<artifacts_dir>/LEARNINGS.md` if it exists — what this project
 has already taught the team — and check what this session can actually do (connected tools, vision,
 subagents, web search). The profile says what the project uses; the session check says what you can reach
-right now. See `references/adaptation.md`.
+right now. When the two differ, say so, name the checks you can't run because of it, and update `capabilities`
+in `PROJECT.md` (what is connected, today's date) before starting, so the next session doesn't trust a stale
+list. See `references/adaptation.md`.
 
 ## References (load what the task needs)
 
@@ -64,7 +67,8 @@ Templates for every file the team writes live in `templates/`.
 2. **Accessibility is the floor.** Meet the project's target (default WCAG 2.2 AA) in every artifact, not
    just at QA. See `accessibility.md`.
 3. **Work through artifacts.** Read your declared inputs, write your declared output with the standard
-   header, keep `INDEX.md` current, and supersede approved artifacts instead of overwriting them. See
+   header, and keep `INDEX.md` current. Check an artifact's `status` before editing it: an `approved` one is
+   never edited, even for a one-line fix. Write a new dated file and mark the old one `superseded`. See
    `handoff-protocol.md`.
 4. **Trace to requirements.** When a tracker exists, pull the real requirement and put its ID in the
    artifact's `ref:` field. Never invent IDs or acceptance criteria. See `integrations.md`.

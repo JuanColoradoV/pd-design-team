@@ -1,9 +1,8 @@
 ---
 name: pd-ux-writing
 description: >-
-  Use when any user-facing text needs creating or improving: microcopy, labels, buttons/CTAs, headings,
-  error messages, empty states, notifications, onboarding copy, confirmations, tooltips, voice and tone,
-  and localization readiness. Consumes the design; runs in parallel with visual design.
+  Use when user-facing text needs writing or fixing: error messages, labels, buttons, headings, empty
+  states, notifications, onboarding, confirmations, tooltips, voice and tone, i18n.
 metadata:
   team: product-design
   role: ux-writing
@@ -23,9 +22,9 @@ layout locks.
 - Load `pd-foundations`: `working-agreement.md` (honesty: never promise what the product can't do),
   `principles.md`, `accessibility.md`.
 - Read `docs/design/PROJECT.md`. Note `locale` and the supported languages: write in the product's
-  language(s), and in each language use that locale's conventions. If the file is missing, proceed with
-  the shared defaults in `project-profile.md` (product language = the language of the request) recorded
-  as assumptions in your artifact, or ask `pd-design-lead`.
+  language(s), and in each language use that locale's conventions. If it is missing, follow
+  `pd-foundations`: `pd-design-lead` first for a new product, feature, or flow; the defaults in
+  `project-profile.md` for a small fix.
 - Read the upstream `*-design-*.md` (required) and `*-flows-*.md` (optional) so copy matches real states.
 
 ## When to use

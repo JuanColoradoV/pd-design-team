@@ -1,9 +1,8 @@
 ---
 name: pd-design-system-ops
 description: >-
-  Use when the design system itself needs to grow or be reviewed: a gap was flagged during product work,
-  a token or component is proposed or changed, no system exists yet and one should be established, or the
-  system needs an audit or changelog entry. To apply the system in product work, use pd-design-system.
+  Use when the design system itself must grow or be reviewed: a flagged gap, a new or changed token or
+  component, no system yet, an audit, versioning, or a deprecation.
 metadata:
   team: product-design
   role: design-system-steward
