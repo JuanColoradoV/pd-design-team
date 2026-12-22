@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the pd-* skills into one or more agent runtimes.
 #
-#   scripts/install.sh                          # symlink into every runtime found on this machine
+#   scripts/install.sh                          # symlink into ~/.claude/skills and ~/.agents/skills
 #   scripts/install.sh claude                   # only this runtime
 #   scripts/install.sh --copy agents            # copy instead of symlink
 #   scripts/install.sh --dir ./.claude/skills   # a custom (e.g. project-level) skills dir
@@ -42,18 +42,39 @@ runtime_dir() {
 }
 
 # True when $1 is something this script installed from this repo: a symlink to the matching skill
-# folder, or a copy carrying our marker file. If the repo was moved or renamed, what it installed before
-# points at a path that no longer exists; that counts as ours too, so it gets replaced or cleaned up.
+# folder, or a copy carrying our marker file. Only these are ever deleted. Paths are compared with -ef
+# (same file on disk) because macOS disks usually ignore case.
 owned() {
-  local path="$1" name="$2" target
+  local path="$1" name="$2" marker
   if [[ -L "$path" ]]; then
-    target="$(readlink "$path")"
-    [[ "$target" == "$SRC/$name" || ( ! -e "$path" && "$target" == */skills/"$name" ) ]]
+    [[ "$path" -ef "$SRC/$name" || "$(readlink "$path")" == "$SRC/$name" ]]
   else
     [[ -f "$path/$MARKER" ]] || return 1
-    target="$(cat "$path/$MARKER")"
-    [[ "$target" == "$REPO" || ! -d "$target" ]]
+    marker="$(cat "$path/$MARKER")"
+    [[ "$marker" == "$REPO" || "$marker" -ef "$REPO" ]]
   fi
+}
+
+# True when $1 looks like our install from a checkout that has since been moved or renamed. That is a guess,
+# so these are moved to the backup folder, never deleted.
+stale() {
+  local path="$1" name="$2"
+  [[ -d "$SRC/$name" ]] || return 1
+  if [[ -L "$path" ]]; then
+    [[ ! -e "$path" && "$(readlink "$path")" == */skills/"$name" ]]
+  else
+    [[ -f "$path/$MARKER" && ! -d "$(cat "$path/$MARKER")" ]]
+  fi
+}
+
+# True when $1 is this repo or inside it. $1 may not exist yet.
+inside_repo() {
+  local p="$1"
+  while [[ "$p" != / && "$p" != . ]]; do
+    [[ "$p" -ef "$REPO" ]] && return 0
+    p="$(dirname "$p")"
+  done
+  return 1
 }
 
 # Canonical absolute path of a directory that may not exist yet.
@@ -85,7 +106,7 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
-RETIRED=()
+RETIRED=(); INSTALLED=()
 if [[ ${#TARGETS[@]} -eq 0 ]]; then
   if [[ $UNINSTALL -eq 1 ]]; then
     TARGETS=(claude agents codex gemini antigravity)
@@ -109,15 +130,12 @@ for target in "${TARGETS[@]}"; do
     dest="$(runtime_dir "$target")"; label="$target"
   fi
   dest="$(canonical "$dest")"
-  case "$dest/" in
-    "$REPO/"*) echo "refusing to install into this repository ($dest)" >&2; exit 2 ;;
-  esac
+  if inside_repo "$dest"; then echo "refusing to install into this repository ($dest)" >&2; exit 2; fi
   [[ $UNINSTALL -eq 1 && ! -d "$dest" ]] && { echo "$dest: nothing installed"; continue; }
   mkdir -p "$dest"
   dest="$(cd "$dest" && pwd -P)"   # check again now that every part of the path exists ("missing/../x")
-  case "$dest/" in
-    "$REPO/"*) echo "refusing to install into this repository ($dest)" >&2; exit 2 ;;
-  esac
+  if inside_repo "$dest"; then echo "refusing to install into this repository ($dest)" >&2; exit 2; fi
+  INSTALLED+=("$dest")
   done_count=0; skipped=0
   # Drop our own entries for skills this repo no longer ships.
   for path in "$dest"/pd-*; do
@@ -132,6 +150,7 @@ for target in "${TARGETS[@]}"; do
     if [[ $UNINSTALL -eq 1 ]]; then
       if [[ -e "$path" || -L "$path" ]]; then
         if owned "$path" "$name"; then rm -rf "$path"; done_count=$((done_count+1))
+        elif stale "$path" "$name"; then backup "$path" "$label"; done_count=$((done_count+1))
         else echo "  left $path alone (not installed by this script)"; skipped=$((skipped+1)); fi
       fi
       continue
@@ -160,9 +179,12 @@ for rt in ${RETIRED[@]+"${RETIRED[@]}"}; do
   dest="$(runtime_dir "$rt")"; removed=0
   [[ -d "$dest" ]] || continue
   dest="$(canonical "$dest")"
-  [[ "$dest" == "$(canonical "$(runtime_dir agents)")" ]] && continue
+  # An older location can be a link to a folder we just installed into.
+  for done_dir in "${INSTALLED[@]}"; do [[ "$dest" -ef "$done_dir" ]] && continue 2; done
   for path in "$dest"/pd-*; do
-    if owned "$path" "$(basename "$path")"; then rm -rf "$path"; removed=$((removed+1)); fi
+    name="$(basename "$path")"
+    if owned "$path" "$name"; then rm -rf "$path"; removed=$((removed+1))
+    elif stale "$path" "$name"; then backup "$path" "$rt"; removed=$((removed+1)); fi
   done
   if [[ $removed -gt 0 ]]; then echo "$dest: removed $removed older installs (now read from ~/.agents/skills)"; fi
 done

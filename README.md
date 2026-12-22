@@ -77,7 +77,7 @@ developer handoff, and the retro's learnings.
 ```bash
 git clone https://github.com/JuanColoradoV/pd-design-team.git
 cd pd-design-team
-scripts/install.sh            # symlinks into every runtime it finds on this machine
+scripts/install.sh            # symlinks into ~/.claude/skills and ~/.agents/skills
 ```
 
 `install.sh` targets `~/.claude/skills` for Claude Code and `~/.agents/skills`, which Codex, Antigravity,
@@ -276,7 +276,7 @@ reporte de QA con hallazgos reales, el handoff para desarrollo y las lecciones d
 ```bash
 git clone https://github.com/JuanColoradoV/pd-design-team.git
 cd pd-design-team
-scripts/install.sh            # crea symlinks en cada entorno que encuentre en tu máquina
+scripts/install.sh            # crea symlinks en ~/.claude/skills y ~/.agents/skills
 ```
 
 Instala en `~/.claude/skills` para Claude Code y en `~/.agents/skills`, que comparten Codex, Antigravity,

@@ -5,8 +5,8 @@
 - **Install locations.** `install.sh` with no arguments now installs into `~/.claude/skills` and the shared
   `~/.agents/skills`, and removes its own older installs from `~/.codex/skills` and `~/.gemini/skills`. With
   `--copy`, the old default made Codex list every skill twice. New `antigravity` target, entries for skills
-  the repo no longer ships are pruned, installs left behind by a moved or renamed checkout are recognized,
-  the guard against installing into the repo can't be bypassed with `..`, and `--dir` without a path gives a
+  the repo no longer ships are pruned, installs left behind by a moved or renamed checkout are moved to the
+  backup folder, the guard against installing into the repo also covers `..` and letter case, and `--dir` without a path gives a
   clear error.
 - **`scripts/doctor.py`.** Read-only check of what each runtime on this machine loads: broken links, old
   copies (including skills uploaded to claude.ai), missing skills, and duplicates.
@@ -14,6 +14,13 @@
   adapters describe them (from docs, not live sessions). Figma: remote and desktop servers told apart,
   session and required-skill steps, library search. Pencil: `uri` instead of `filePath`, pages, warnings,
   saving, and SVG export.
+- **Instructions fixed after running the evals on current models.** A new product, feature, or flow without a
+  `PROJECT.md` starts with `pd-design-lead`; small fixes still go straight to the specialist. Every skill now
+  refreshes a stale `capabilities` list. The lead's closing reply needs a "Not verified" heading with file
+  paths. An approved artifact is never edited in place. LEAD-2 checks for that, and its scope item was
+  reworded because it contradicted the lead.
+- **Shorter descriptions** (about 5,200 to 2,800 characters in total, triggers first), because runtimes cut
+  them when many skills are installed.
 - **Codex 0.176+** hides skill descriptions from the model by default; the README explains what to do.
 - **`validate.py`** fails when versions disagree across manifests and skills, or when the README quotes a
   wrong skill or scenario count.

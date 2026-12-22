@@ -32,6 +32,7 @@ PLACES = {  # where runtimes look, and whether a full set is expected there
     HOME / ".gemini/skills": "Antigravity CLI and Gemini CLI, older location",
 }
 problems = 0
+seen: list[Path] = []  # places that hold at least one skill
 
 
 def report(ok: bool | None, text: str) -> None:
@@ -64,19 +65,23 @@ def check_place(place: Path, label: str, current: str) -> None:
     found = {n: place / n for n in NAMES if (place / n).exists() or (place / n).is_symlink()}
     if not found:
         return
+    seen.append(place)
+    older = "older location" in label
+    fix = ("Remove them by hand, or run scripts/install.sh" if older else
+           "Run scripts/install.sh antigravity" if "config" in place.parts else "Run scripts/install.sh")
     broken = [n for n, p in found.items() if not (p / "SKILL.md").is_file()]
     old = {n: version_of(p) for n, p in found.items() if n not in broken and version_of(p) != current}
     missing = [n for n in NAMES if n not in found]
     where = f"{place} ({label})"
     if broken:
-        report(False, f"{where}: broken: {', '.join(broken)}. Run scripts/install.sh")
+        report(False, f"{where}: broken: {', '.join(broken)}. {fix}")
     if old:
-        report(False, f"{where}: not version {current}: " + ", ".join(f"{n} {v}" for n, v in old.items()))
-    if missing:
-        report(False, f"{where}: missing {', '.join(missing)}. Run scripts/install.sh")
-    if not (broken or old or missing):
+        report(False, f"{where}: not version {current}: " + ", ".join(f"{n} {v}" for n, v in old.items()) + f". {fix}")
+    if missing and not older:
+        report(False, f"{where}: missing {', '.join(missing)}. {fix}")
+    if not (broken or old or (missing and not older)):
         report(True, f"{where}: {len(found)} skills, version {current}")
-    if "older location" in label:
+    if older:
         report(None, f"{place}: no longer needed. scripts/install.sh with no arguments cleans it up")
 
 
@@ -133,6 +138,8 @@ def main() -> int:
     print(f"pd-design-team {current} at {ROOT}\n")
     for place, label in PLACES.items():
         check_place(place, label, current)
+    if not seen:
+        report(None, "no skills installed by scripts/install.sh. Fine if you use the Claude Code plugin")
     check_claude(current)
     check_codex()
     print(f"\n{problems} to fix" if problems else "\nnothing to fix")
