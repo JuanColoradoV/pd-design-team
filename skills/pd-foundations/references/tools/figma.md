@@ -41,7 +41,9 @@ returned id as `sessionId` in later calls for the same task.
 | `get_libraries(fileKey)`, `search_design_system(fileKey, queries)` | Libraries on the file, and components, variables, and styles by name. Remote only. Search here before declaring a gap. |
 | `get_screenshot(fileKey, nodeId, maxDimension)` | Visual render, often a short-lived URL to download. Raise `maxDimension` for fine detail. |
 
-From a URL `.../design/:fileKey/:name?node-id=1-2`, take `fileKey` and `nodeId` `1:2`.
+From a URL `.../design/:fileKey/:name?node-id=1-2`, take `fileKey` and `nodeId` `1:2`. For a branch URL
+(`/design/:fileKey/branch/:branchKey/:name`), pass `branchKey` as the `fileKey`; the other key opens the parent
+file.
 
 ## Write
 

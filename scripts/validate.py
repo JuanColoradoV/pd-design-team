@@ -89,7 +89,7 @@ def load_denylist() -> list[re.Pattern[str]]:
     path = ROOT / ".denylist"
     if not path.is_file():
         return []
-    return [re.compile(line.strip(), re.IGNORECASE) for line in path.read_text().splitlines()
+    return [re.compile(line.strip(), re.IGNORECASE) for line in path.read_text(encoding="utf-8").splitlines()
             if line.strip() and not line.startswith("#")]
 
 
@@ -107,7 +107,7 @@ def main() -> int:
         if not skill_md.is_file():
             errors.append(f"{skill_dir.name}: missing SKILL.md")
             continue
-        text = skill_md.read_text()
+        text = skill_md.read_text(encoding="utf-8")
         fm = parse_frontmatter(text)
         if fm is None:
             errors.append(f"{rel}: missing or malformed frontmatter")
@@ -137,7 +137,7 @@ def main() -> int:
 
     for md in sorted(SKILLS.rglob("*.md")):
         rel = md.relative_to(ROOT)
-        text = md.read_text()
+        text = md.read_text(encoding="utf-8")
         skill_dir = SKILLS / md.relative_to(SKILLS).parts[0]
         for ref in sorted(set(REF_RE.findall(text))):
             if not resolves(ref, skill_dir, md.parent):
@@ -147,7 +147,7 @@ def main() -> int:
     for path in sorted(distributable_files()):
         rel = path.relative_to(ROOT)
         try:
-            text = path.read_text()
+            text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
         if FIGMA_FILE_RE.search(text):
@@ -158,7 +158,7 @@ def main() -> int:
 
     for manifest in (ROOT / ".claude-plugin").glob("*.json"):
         try:
-            data = json.loads(manifest.read_text())
+            data = json.loads(manifest.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             errors.append(f"{manifest.relative_to(ROOT)}: invalid JSON ({exc})")
             continue
@@ -180,9 +180,9 @@ def main() -> int:
         errors.append(f"versions disagree: most say {usual}, but {odd}")
 
     # The scenario and skill counts are quoted in prose, where they go stale silently.
-    scenarios = sum(len(re.findall(r"^## [A-Z]+-\d+", p.read_text(), re.M))
+    scenarios = sum(len(re.findall(r"^## [A-Z]+-\d+", p.read_text(encoding="utf-8"), re.M))
                     for p in (ROOT / "evals" / "scenarios").glob("*.md"))
-    readme = (ROOT / "README.md").read_text()
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for count, pattern in ((scenarios, r"(\d+)[- ](?:scenario|escenarios)"), (len(skill_dirs), r"(\d+) skills\b")):
         for found in re.findall(pattern, readme):
             if int(found) != count:
@@ -198,4 +198,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")  # an ASCII terminal should not crash the report
     sys.exit(main())

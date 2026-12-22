@@ -5,7 +5,9 @@
 - **Install locations.** `install.sh` with no arguments now installs into `~/.claude/skills` and the shared
   `~/.agents/skills`, and removes its own older installs from `~/.codex/skills` and `~/.gemini/skills`. With
   `--copy`, the old default made Codex list every skill twice. New `antigravity` target, entries for skills
-  the repo no longer ships are pruned, and `--dir` without a path gives a clear error.
+  the repo no longer ships are pruned, installs left behind by a moved or renamed checkout are recognized,
+  the guard against installing into the repo can't be bypassed with `..`, and `--dir` without a path gives a
+  clear error.
 - **`scripts/doctor.py`.** Read-only check of what each runtime on this machine loads: broken links, old
   copies (including skills uploaded to claude.ai), missing skills, and duplicates.
 - **Adapters refreshed (December 2026).** Penpot, Sketch, and Framer now have official MCP servers, and their

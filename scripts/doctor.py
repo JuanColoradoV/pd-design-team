@@ -43,7 +43,7 @@ def report(ok: bool | None, text: str) -> None:
 
 def version_of(skill: Path) -> str:
     try:
-        m = re.search(r'^\s+version:\s*["\']?([\w.-]+)', (skill / "SKILL.md").read_text(), re.M)
+        m = re.search(r'^\s+version:\s*["\']?([\w.-]+)', (skill / "SKILL.md").read_text(encoding="utf-8"), re.M)
     except OSError:
         return "unreadable"
     return m.group(1) if m else "no version"
@@ -53,7 +53,7 @@ def run(*cmd: str) -> tuple[int, str, str]:
     try:
         # An empty directory, so no project's own skills are counted.
         with tempfile.TemporaryDirectory() as cwd:
-            p = subprocess.run(cmd, capture_output=True, text=True, timeout=90, cwd=cwd,
+            p = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=90, cwd=cwd,
                                stdin=subprocess.DEVNULL)
         return p.returncode, p.stdout, p.stderr
     except (OSError, subprocess.TimeoutExpired) as exc:
@@ -140,4 +140,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")  # an ASCII terminal should not crash the report
     sys.exit(main())

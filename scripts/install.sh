@@ -42,14 +42,17 @@ runtime_dir() {
 }
 
 # True when $1 is something this script installed from this repo: a symlink to the matching skill
-# folder, or a copy carrying our marker file.
+# folder, or a copy carrying our marker file. If the repo was moved or renamed, what it installed before
+# points at a path that no longer exists; that counts as ours too, so it gets replaced or cleaned up.
 owned() {
   local path="$1" name="$2" target
   if [[ -L "$path" ]]; then
     target="$(readlink "$path")"
-    [[ "$target" == "$SRC/$name" ]]
+    [[ "$target" == "$SRC/$name" || ( ! -e "$path" && "$target" == */skills/"$name" ) ]]
   else
-    [[ -f "$path/$MARKER" && "$(cat "$path/$MARKER")" == "$REPO" ]]
+    [[ -f "$path/$MARKER" ]] || return 1
+    target="$(cat "$path/$MARKER")"
+    [[ "$target" == "$REPO" || ! -d "$target" ]]
   fi
 }
 
@@ -73,7 +76,7 @@ while [[ $# -gt 0 ]]; do
     --copy) MODE=copy ;;
     --uninstall) UNINSTALL=1 ;;
     --dir)
-      [[ $# -ge 2 && -n "$2" ]] || { echo "--dir needs a path" >&2; exit 2; }
+      [[ $# -ge 2 && -n "$2" && "$2" != -* ]] || { echo "--dir needs a path" >&2; exit 2; }
       shift; TARGETS+=("dir:$1") ;;
     -h|--help) awk 'NR>1 && /^#/ {print; next} NR>1 {exit}' "$0"; exit 0 ;;
     claude|codex|agents|gemini|antigravity) TARGETS+=("$1") ;;
@@ -111,6 +114,10 @@ for target in "${TARGETS[@]}"; do
   esac
   [[ $UNINSTALL -eq 1 && ! -d "$dest" ]] && { echo "$dest: nothing installed"; continue; }
   mkdir -p "$dest"
+  dest="$(cd "$dest" && pwd -P)"   # check again now that every part of the path exists ("missing/../x")
+  case "$dest/" in
+    "$REPO/"*) echo "refusing to install into this repository ($dest)" >&2; exit 2 ;;
+  esac
   done_count=0; skipped=0
   # Drop our own entries for skills this repo no longer ships.
   for path in "$dest"/pd-*; do
