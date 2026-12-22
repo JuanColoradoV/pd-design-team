@@ -12,7 +12,7 @@ Pencil (pen.dev) is a canvas design tool whose documents are `.pen` files. Use t
   (docs.pen.dev/core-concepts/pen-files) describe a readable JSON format. Writes always go through
   the tool, never by editing the file directly.
 - Brief: mentions of pencil.dev, pen.dev, or a `.pen` path.
-- MCP: tools named `mcp__pencil__*` (December 2026 set: `get_app_state`, `open_document`,
+- MCP: Pencil's tools, whatever prefix your runtime adds (December 2026 set: `get_app_state`, `open_document`,
   `close_document`, `save`, `read_skill`, `execute`, `get_style`, `browser`, `comments`). If they are not in the session's tool list, use the fallback ladder in `README.md`.
 
 ## Capabilities

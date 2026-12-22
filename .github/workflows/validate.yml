@@ -63,6 +63,6 @@ jobs:
       - name: Package
         run: |
           set -eu
-          bash scripts/package.sh
+          /bin/bash scripts/package.sh
           test -f dist/pd-design-team.zip
           unzip -l dist/pd-mocks.zip | grep -q "pd-mocks/LICENSE"

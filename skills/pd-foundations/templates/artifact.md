@@ -2,7 +2,7 @@
 project: <product / feature>
 ref: <requirement ID or URL, if any>
 topic: <slug>
-discipline: <research|architecture|flows|design|content|visual|components|mocks|qa|prototype|responsive|handoff|metrics>
+discipline: <plan | research|architecture|flows|design|content|visual|components|mocks|qa|prototype|responsive|handoff|metrics>
 author: <skill name>
 date: <YYYY-MM-DD>
 status: draft

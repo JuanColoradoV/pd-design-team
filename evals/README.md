@@ -12,7 +12,7 @@ says so.
 
 ## Layout
 
-- `scenarios/<skill-name>.md`: 2-3 scenarios per skill, 16 skills.
+- `scenarios/<skill-name>.md`: at least 2 scenarios per skill, 16 skills.
 - `scenarios/adaptation.md`: cross-cutting scenarios for the session check, tool adapters, and project
   learnings.
 - `results/`: one file per run, named `<model>-<runtime>-<YYYY-MM-DD>.md`.
