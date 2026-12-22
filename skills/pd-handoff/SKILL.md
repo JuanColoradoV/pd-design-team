@@ -75,7 +75,7 @@ each with its status, the artifact and section it came from, and a link to the Q
 status and the missing check over unchanged; quote the specialist's wording where you can. Never
 upgrade an untested scope to `passed` or fold it into a general "accessibility passed" line: a
 limitation is only useful if the person deciding to ship still sees it. If the spec
-changes after engineering has started, write a new dated handoff file with the spec version bumped
+changes once it is `approved` or engineering has seen it, write a new dated handoff file with the spec version bumped
 and what changed listed, and mark the old one `superseded`: silent edits break the build in flight. A
 draft that engineering hasn't seen may be edited in place. `upstream:` design, content, visual,
 components, mocks, qa (and responsive, prototype, if used). `downstream:` `engineering`.

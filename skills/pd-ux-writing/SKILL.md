@@ -92,11 +92,12 @@ adjectives plus do/don't examples, then apply it consistently. Tone by moment:
 `handoff-protocol.md`), then: string inventory (location/state to copy, per language), voice and tone
 notes, error/empty/confirmation copy, glossary additions, i18n notes, open questions. `upstream:` design
 (and flows, if used). `downstream:` `visual` (optional), `mocks`, `qa`, `handoff`.
+An `approved` design spec is never edited in place, even for one string: put the new copy in this content
+artifact and, if the spec quotes the old text, supersede it with a new dated file.
 
 ## Domain packs
 
-If `PROJECT.md` lists domain packs, read each pack's section for content and apply it on top of this
-skill.
+If `PROJECT.md` lists domain packs, apply each pack's content section on top of this skill.
 
 ## Common mistakes
 

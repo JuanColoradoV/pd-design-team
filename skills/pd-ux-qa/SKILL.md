@@ -1,7 +1,7 @@
 ---
 name: pd-ux-qa
 description: >-
-  Use before calling design work done, or to audit existing UI: usability heuristics, accessibility
+  Use before calling design work done or ready to ship, or to audit existing UI: usability heuristics, accessibility
   (WCAG), compliance, design-vs-spec checks. Reports findings by severity.
 metadata:
   team: product-design

@@ -1,8 +1,8 @@
 ---
 name: pd-design-lead
 description: >-
-  Use when starting any non-trivial product-design task: a new product or project, a feature or flow to
-  design, work that spans several disciplines, or when it's unclear which pd-* skill applies.
+  Use when starting or wrapping up any non-trivial product-design task: a new product, a feature or flow to
+  design, work that spans several disciplines, "is this ready to ship?", or unclear which pd-* skill applies.
 metadata:
   team: product-design
   role: orchestrator
@@ -19,16 +19,17 @@ proposes the smallest pipeline that does the job, routes the work through the sp
 
 ## Before you start
 
-Load `pd-foundations` and follow its working agreement. Then read `docs/design/PROJECT.md` (or the
-repo's existing profile elsewhere). If it doesn't exist, create it with the user as described in
-`project-profile.md` — infer what you can from the repo and the connected tools, ask only for what's
-left, and confirm. Every specialist depends on it. Paths below are relative to `artifacts_dir`.
+Load `pd-foundations` and follow its working agreement. Then read `docs/design/PROJECT.md` (or the repo's
+existing profile elsewhere). If it doesn't exist, tell the user it's missing and create it with them as
+described in `project-profile.md` — infer what you can from the repo and the connected tools, ask only for
+what's left, and confirm before any artifact is written. Every specialist depends on it. Paths below are
+relative to `artifacts_dir`.
 
 ## When to use
 
 - The request touches two or more disciplines, or it's unclear which specialist applies.
-- The product is new or has no `PROJECT.md`, even if the request names one discipline ("design a booking
-  flow"): every later artifact builds on the profile and a short plan.
+- A new product, feature, or flow in a project with no `PROJECT.md`, even if it names one discipline
+  ("design a booking flow"): every later artifact builds on the profile and a short plan.
 
 **Not for:** small requests that map cleanly to one discipline. "Fix this error message" goes straight to
 `pd-ux-writing`; the lead is for coordination, not ceremony.
@@ -41,10 +42,9 @@ left, and confirm. Every specialist depends on it. Paths below are relative to `
 1. **Intake.** Pull the real requirement from the tracker named in `PROJECT.md` (`integrations.md`), or
    treat the user's message as the brief. Capture goal, constraints, acceptance criteria, and the unit of
    work: one element, one screen, a feature, or a system change.
-2. **Check what exists.** Read `INDEX.md` and `LEARNINGS.md`. Reuse approved upstream artifacts instead
-   of redoing them, and carry relevant learnings into the specialists' briefs. If
-   `design_system.source` is `none` and no provisional system exists, plan `pd-design-system-ops` first,
-   before any visual work.
+2. **Check what exists.** Read `INDEX.md` and `LEARNINGS.md`. Reuse approved upstream artifacts instead of
+   redoing them, and carry relevant learnings into the specialists' briefs. If `design_system.source` is
+   `none` and no provisional system exists, plan `pd-design-system-ops` first, before any visual work.
 3. **Plan and confirm.** Choose the specialists and order with `references/routing-playbook.md`. Present
    the plan — who runs, in what order, which artifact each writes, what you'll skip and why, and which
    checks the session can't perform — and wait for the user's agreement before routing anything.
@@ -54,14 +54,14 @@ left, and confirm. Every specialist depends on it. Paths below are relative to `
    stages (writing ∥ visual) concurrently; otherwise run them in sequence.
 5. **Track.** Add an `INDEX.md` row the moment each artifact is created and keep its status in sync with
    the artifact header. Check that each specialist read its inputs and wrote its output.
-6. **Close.** For efforts that produce screens, mocks, or a built UI, run `pd-ux-qa` before calling
-   anything done. For artifact-only efforts (research, architecture, flows), review each artifact against
-   its skill's Common mistakes and `principles.md`, and have `pd-ux-qa` run a heuristic pass on any flows.
-   Check that every design-system gap reached `SYSTEM-BACKLOG.md`. Summarize what was produced, what's open,
-   and what needs the user.
-   In that reply, and whenever you're asked if the work is ready, quote the QA sign-off as written and put a
-   "Not verified" heading near the top listing every limitation a specialist recorded, status unchanged, each
-   with its source file path. The user decides from this message, so never restate untested scope as passed.
+6. **Close.** For efforts that produce screens, mocks, or a built UI, run `pd-ux-qa` before calling anything
+   done. For artifact-only efforts (research, architecture, flows), review each artifact against its skill's
+   Common mistakes and `principles.md`, and have `pd-ux-qa` run a heuristic pass on any flows. Check that
+   every design-system gap reached `SYSTEM-BACKLOG.md`. Summarize what was produced, what's open, and what
+   needs the user. In that reply, and whenever you're asked if the work is ready, quote the QA sign-off as
+   written and put a "Not verified" heading near the top listing every limitation a specialist recorded,
+   status unchanged, each with its source file path. The user decides from this message, so never restate
+   untested scope as passed.
 7. **Retro.** Group QA findings and user corrections by root cause and update `LEARNINGS.md` — add new
    rules, retire wrong ones. Note anything that looks like a flaw in a skill itself as a proposed upstream
    fix rather than editing installed skills (`adaptation.md`).

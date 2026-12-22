@@ -25,6 +25,8 @@ mock look finished while hiding the gaps that engineering will hit later.
 - Read `docs/design/PROJECT.md` for `design_tool` and `design_system`. If it is missing, follow
   `pd-foundations`: `pd-design-lead` first for a new product, feature, or flow; stated defaults for a
   small fix.
+- If the design tool the profile names isn't connected now, update `capabilities` in `PROJECT.md` right away
+  (this needs no approval), then offer the fallback and name the audit checks it can't cover.
 - Read the upstream artifacts for the fidelity you're building. **Wireframe (lo-fi) mocks** need only
   `*-design-*.md`; use neutral placeholders and label the frames lo-fi. **High-fidelity mocks** need
   `*-design-*.md`, `*-content-*.md`, `*-visual-*.md`, and `*-components-*.md`; if one is missing, route

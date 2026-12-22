@@ -29,7 +29,7 @@ to its `artifacts_dir`, default `docs/design/`.
 
 If it doesn't exist, the size of the request decides. For a new product, a feature, or a flow, load
 `pd-design-lead` before writing any artifact: it asks a few short questions, creates the profile from
-`templates/PROJECT.md`, and agrees a plan. For a small fix (a string, a contrast value, one component), or
+`templates/PROJECT.md`, and agrees a plan. For a small fix, a question about existing work, or
 when the user says to go ahead without a profile, continue with the defaults in
 `references/project-profile.md` and record them as assumptions.
 
@@ -37,8 +37,8 @@ Then read the entries for your discipline in `<artifacts_dir>/LEARNINGS.md` if i
 has already taught the team — and check what this session can actually do (connected tools, vision,
 subagents, web search). The profile says what the project uses; the session check says what you can reach
 right now. When the two differ, say so, name the checks you can't run because of it, and update `capabilities`
-in `PROJECT.md` (what is connected, today's date) before starting, so the next session doesn't trust a stale
-list. See `references/adaptation.md`.
+in `PROJECT.md` (what is connected, today's date) right away, with no approval needed: it records a fact, and
+the next session would trust a stale list. See `references/adaptation.md`.
 
 ## References (load what the task needs)
 
@@ -77,7 +77,7 @@ Templates for every file the team writes live in `templates/`.
 6. **Explain, then act.** State what you're about to change before writing artifacts or touching a live
    tool; confirm first for anything consequential or hard to reverse. See `working-agreement.md`.
 7. **Be honest.** Label findings, assumptions, and hypotheses; never fabricate sources, quotes, data, or
-   token names; caveat what may have changed since your training data.
+   token names. Any summary of checked work lists what was not verified, with the path to its report.
 8. **Verify before claiming done.** Anything rendered (frames, coded mocks) gets the audit in the matching
    tool adapter, and claims are scoped to what was actually checked.
 9. **Adapt to what's real.** Plan around the tools and capabilities this session actually has, fall back
