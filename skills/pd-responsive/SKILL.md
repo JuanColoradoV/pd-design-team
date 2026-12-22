@@ -7,7 +7,7 @@ description: >-
 metadata:
   team: product-design
   role: responsive
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # pd-responsive — hold up across devices

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.2.0 — 2026-12-22
 
 - **Install locations.** `install.sh` with no arguments now installs into `~/.claude/skills` and the shared
   `~/.agents/skills`, and removes its own older installs from `~/.codex/skills` and `~/.gemini/skills`. With

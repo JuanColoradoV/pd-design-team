@@ -7,7 +7,7 @@ description: >-
 metadata:
   team: product-design
   role: mocks
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # pd-mocks — real screens from real parts
