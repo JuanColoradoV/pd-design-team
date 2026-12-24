@@ -182,11 +182,12 @@ def main() -> int:
     # The scenario and skill counts are quoted in prose, where they go stale silently.
     scenarios = sum(len(re.findall(r"^## [A-Z]+-\d+", p.read_text(encoding="utf-8"), re.M))
                     for p in (ROOT / "evals" / "scenarios").glob("*.md"))
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for count, pattern in ((scenarios, r"(\d+)[- ](?:scenario|escenarios)"), (len(skill_dirs), r"(\d+) skills\b")):
-        for found in re.findall(pattern, readme):
-            if int(found) != count:
-                errors.append(f"README.md: says {found} where the repo has {count} (pattern: {pattern})")
+    for name in ("README.md", "README.es.md"):
+        readme = (ROOT / name).read_text(encoding="utf-8")
+        for count, pattern in ((scenarios, r"(\d+)[- ](?:scenario|escenarios)"), (len(skill_dirs), r"(\d+) skills\b")):
+            for found in re.findall(pattern, readme):
+                if int(found) != count:
+                    errors.append(f"{name}: says {found} where the repo has {count} (pattern: {pattern})")
 
     for item in warnings:
         print(f"warning: {item}")

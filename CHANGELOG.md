@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- README: install and first request at the top, new visuals, and a 30-second video. The Spanish version now
+  lives in `README.es.md`.
+- `scripts/validate.py` checks the skill and scenario counts in both READMEs.
+
 ## 2.2.0 — 2026-12-22
 
 - **Install locations.** `install.sh` with no arguments now installs into `~/.claude/skills` and the shared
