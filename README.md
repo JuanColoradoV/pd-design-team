@@ -42,4 +42,10 @@ Research notes, briefs, and tracker items you share may contain names or other p
 
 The accessibility and compliance checks help you find problems early. They do not certify a product or replace testing with people.
 
+## Help
+
+- [Documentation and full example](https://github.com/JuanColoradoV/pd-design-team#readme)
+- [Report a problem](https://github.com/JuanColoradoV/pd-design-team/issues)
+- [Privacy](https://github.com/JuanColoradoV/pd-design-team/blob/claude-directory/PRIVACY.md)
+
 Made by Juan Colorado. The full example, the videos, and the source are in the main branch of the project repository. MIT license.
