@@ -28,7 +28,15 @@ There are notes for Figma, Pencil, Penpot, Sketch, Framer, and plain code. A des
 
 ## Data
 
-The plugin is text instructions. It has no server, no hooks, and no analytics. The skills can ask Claude to read and write files in your project, and to use design tools you have already connected.
+The plugin is text instructions. It has no server, no hooks, and no analytics of its own, so its author receives and keeps nothing.
+
+The skills ask Claude to read and write files in your project. If you have already connected other services, the skills can also use them:
+
+- **Design tools**, such as Figma or Penpot: read your design system and create or edit mocks.
+- **Requirements trackers**, such as Linear, Jira, or GitHub Issues: read the request and link the handoff back to it.
+- **Analytics**, such as Amplitude or PostHog: read event data for the metrics plan.
+
+Research notes, briefs, and tracker items you share may contain names or other personal data. The research skill asks for consent and for de-identified storage.
 
 ## Limits
 
