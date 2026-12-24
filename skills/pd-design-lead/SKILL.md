@@ -39,7 +39,7 @@ relative to `artifacts_dir`.
 0. **Check the session.** See which tools are actually connected and what this model can do here
    (`adaptation.md`), pick the adapter for the project's design tool (`tools/README.md`), and note
    fallbacks for anything missing. Update `capabilities` in `PROJECT.md`.
-1. **Intake.** Pull the real requirement from the tracker named in `PROJECT.md` (`integrations.md`), or
+1. **Intake.** Read the real requirement in the tracker named in `PROJECT.md` (`integrations.md`), or
    treat the user's message as the brief. Capture goal, constraints, acceptance criteria, and the unit of
    work: one element, one screen, a feature, or a system change.
 2. **Check what exists.** Read `INDEX.md` and `LEARNINGS.md`. Reuse approved upstream artifacts instead of
@@ -99,7 +99,7 @@ gaps flagged anywhere in the chain.
 
 - Routing before the user has agreed to the plan.
 - Running the full chain for a one-discipline request — pick the smallest pipeline that does the job.
-- Skipping the profile, so specialists guess the toolchain and the domain.
+- Skipping the profile, so specialists guess the tools and the domain.
 - Planning from last session's tool list — a disconnected MCP turns into fabricated audit results.
 - Closing without a retro, so the same correction has to be made again next time.
 - Flattening a specialist's "not tested" into "passed" in the closing summary.

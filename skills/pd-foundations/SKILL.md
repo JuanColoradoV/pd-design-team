@@ -70,7 +70,7 @@ Templates for every file the team writes live in `templates/`.
    header, and keep `INDEX.md` current. Check an artifact's `status` before editing it: an `approved` one is
    never edited, even for a one-line fix. Write a new dated file and mark the old one `superseded`. See
    `handoff-protocol.md`.
-4. **Trace to requirements.** When a tracker exists, pull the real requirement and put its ID in the
+4. **Trace to requirements.** When a tracker exists, read the real requirement and put its ID in the
    artifact's `ref:` field. Never invent IDs or acceptance criteria. See `integrations.md`.
 5. **Apply domain packs.** When `PROJECT.md` lists one, apply its section for your discipline. Regulatory
    pillars (HIPAA, GDPR, …) are active only when the project declares them.
@@ -101,7 +101,7 @@ them in sequence. Results must not depend on parallelism.
 
 ## Common mistakes
 
-- Skipping `PROJECT.md` and assuming a toolchain — demanding Figma in a code-only project, or applying
+- Skipping `PROJECT.md` and assuming which tools are used — demanding Figma in a code-only project, or applying
   HIPAA rules to a recipe app.
 - Writing `#FF7A00` or "16px bold" where a real token or type role exists.
 - Designing before reading the upstream artifact, so the work traces to nothing.
