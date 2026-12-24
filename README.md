@@ -26,7 +26,7 @@ Ask for design work in your own words. For example: "Let people plan the week's 
 
 There are notes for Figma, Pencil, Penpot, Sketch, Framer, and plain code. A design tool is optional.
 
-## Data
+## Privacy
 
 The plugin is text instructions. It has no server, no hooks, and no analytics of its own, so its author receives and keeps nothing.
 
@@ -36,7 +36,7 @@ The skills ask Claude to read and write files in your project. If you have alrea
 - **Requirements trackers**, such as Linear, Jira, or GitHub Issues: read the request and link the handoff back to it.
 - **Analytics**, such as Amplitude or PostHog: read event data for the metrics plan.
 
-Research notes, briefs, and tracker items you share may contain names or other personal data. The research skill asks for consent and for de-identified storage.
+Research notes, briefs, and tracker items you share may contain names or other personal data. The research skill asks for consent and for de-identified storage. Read the full [Privacy policy](PRIVACY.md).
 
 ## Limits
 
