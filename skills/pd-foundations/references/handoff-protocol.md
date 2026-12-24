@@ -7,8 +7,8 @@ self-describing, and never silently rewritten.
 ## Workspace
 
 The project profile always lives at `docs/design/PROJECT.md`, unless the repo already keeps one
-elsewhere; in that case use that location and note it in the repo's agent instructions (for example
-`AGENTS.md`) so every specialist finds it. Everything else (`INDEX.md`, `LEARNINGS.md`, artifacts, and
+elsewhere; in that case use that location and note it in the repo's main
+README so every specialist finds it. Everything else (`INDEX.md`, `LEARNINGS.md`, artifacts, and
 `design-system/`) lives under the `artifacts_dir` the profile declares (default `docs/design/`). Examples
 in these files that show `docs/design/` mean that default; substitute the project's `artifacts_dir`.
 

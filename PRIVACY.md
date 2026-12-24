@@ -4,7 +4,7 @@ This policy covers the pd-design-team plugin. Last updated: December 24, 2026.
 
 ## What the plugin is
 
-The plugin is a set of text instructions for Claude. It has no server, no hooks, and no analytics of its own.
+The plugin is a set of text instructions for Claude. It has no server, no background processes, and no analytics of its own.
 
 ## What the author receives
 

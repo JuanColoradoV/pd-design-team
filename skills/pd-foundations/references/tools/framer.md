@@ -10,7 +10,7 @@ tool names, so read them from the session.
 - Repo files: usually none; Framer projects live in Framer. Code components may be exported as `.tsx`.
 - Brief: `framer.com/projects/...` links or a published `*.framer.app` / custom domain site.
 - MCP: Framer runs an official remote server (`https://mcp.framer.com/mcp`, OAuth); the editor can be closed.
-  Ask for the full project link. Older setups may still use the local `@framer/agent` CLI, which Framer is
+  Ask for the full project link. Older setups may still use a local Framer tool that Framer is
   retiring. The plugin API is a separate path.
 
 ## Capabilities

@@ -50,8 +50,8 @@ relative to `artifacts_dir`.
    checks the session can't perform — and wait for the user's agreement before routing anything.
 4. **Route.** Run specialists in order. Give each one the exact paths (resolved through `INDEX.md`) to
    its input artifacts, and handle a missing input per `handoff-protocol.md`; give each the
-   instruction to load `pd-foundations`. If your runtime can run subagents in parallel, run independent
-   stages (writing ∥ visual) concurrently; otherwise run them in sequence.
+   instruction to load `pd-foundations`. Independent stages (writing ∥ visual) can
+   overlap when the session supports parallel work; otherwise do them in sequence.
 5. **Track.** Add an `INDEX.md` row the moment each artifact is created and keep its status in sync with
    the artifact header. Check that each specialist read its inputs and wrote its output.
 6. **Close.** For efforts that produce screens, mocks, or a built UI, run `pd-ux-qa` before calling anything
@@ -64,7 +64,7 @@ relative to `artifacts_dir`.
    untested scope as passed.
 7. **Retro.** Group QA findings and user corrections by root cause and update `LEARNINGS.md` — add new
    rules, retire wrong ones. Note anything that looks like a flaw in a skill itself as a proposed upstream
-   fix rather than editing installed skills (`adaptation.md`).
+   fix rather than editing the skills themselves (`adaptation.md`).
 
 ## The team
 

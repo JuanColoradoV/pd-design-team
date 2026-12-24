@@ -37,7 +37,7 @@ and record them in `compliance.regulatory` in `PROJECT.md`. Design supports comp
 - Clinical photos and other sensitive media are PHI. Separate clinical use from any other use, and
   require explicit, scoped patient authorization before any sharing or publishing. Show consent status
   on the asset.
-- Restrict download and sharing, and keep clinical images private by default.
+- Restrict saving copies and sharing, and keep clinical images private by default.
 - Make consent capture and revocation a legible, first-class flow, not fine print.
 
 ## Clinical workflow patterns

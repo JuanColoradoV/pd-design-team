@@ -15,7 +15,7 @@ metadata:
 
 This skill does no design work. It is the contract that makes the specialists' work interlock: the same
 standards, the same vocabulary, the same live design system, and the same handoff artifacts on disk.
-Coordination happens through those files rather than a private agent-to-agent channel, so the team runs
+Coordination happens through those files rather than private messages between specialists, so the team runs
 the same way on any model or runtime that can read and write files.
 
 ## First, read the project profile
@@ -35,7 +35,7 @@ when the user says to go ahead without a profile, continue with the defaults in
 
 Then read the entries for your discipline in `<artifacts_dir>/LEARNINGS.md` if it exists — what this project
 has already taught the team — and check what this session can actually do (connected tools, vision,
-subagents, web search). The profile says what the project uses; the session check says what you can reach
+parallel work, web search). The profile says what the project uses; the session check says what you can reach
 right now. When the two differ, say so, name the checks you can't run because of it, and update `capabilities`
 in `PROJECT.md` (what is connected, today's date) right away, with no approval needed: it records a fact, and
 the next session would trust a stale list. See `references/adaptation.md`.
@@ -96,8 +96,8 @@ pd-design-lead → scopes the request, confirms a plan, routes specialists, owns
                           and pd-design-system-ops as an always-on side loop
 ```
 
-If your runtime can run subagents in parallel, independent stages (writing ∥ visual) can run
-concurrently; otherwise run them in sequence. Results must not depend on parallelism.
+Independent stages (writing ∥ visual) can overlap when the session supports parallel work; otherwise do
+them in sequence. Results must not depend on parallelism.
 
 ## Common mistakes
 

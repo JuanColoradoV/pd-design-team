@@ -27,7 +27,7 @@ latter needs.
   small fix.
 - Read the upstream `*-design-*.md` and `*-flows-*.md` (both required), and `*-mocks-*.md` (optional; a
   prototype can be built from the design specs when mocks don't exist).
-- If your runtime has a motion-design skill installed, use it for timing curves and motion review
+- If your runtime has a motion-design skill available, use it for timing curves and motion review
   before finalizing a motion spec.
 
 ## When to use

@@ -10,7 +10,7 @@ what is connected.
 - Repo files: exported `.penpot` files, SVG exports, a tokens JSON file.
 - Brief: URLs on `design.penpot.app` or a self-hosted Penpot host.
 - MCP: Penpot ships an official server (help.penpot.app/mcp), remote (`https://<domain>/mcp/stream`) or
-  local (see Penpot's own install instructions). Documented tools: `high_level_overview`, `penpot_api_info`,
+  local (see Penpot's own setup guide). Documented tools: `high_level_overview`, `penpot_api_info`,
   `execute_code`, `export_shape`, `import_image`. Community servers use other names, so read the schemas.
 
 ## Capabilities

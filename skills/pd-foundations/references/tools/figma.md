@@ -26,7 +26,7 @@ Typical; verify in session.
 | Render/screenshot | yes: `get_screenshot` |
 | Inspect bindings | yes: `get_design_context` shows variable bindings and component references |
 | Prototype | limited; verify |
-| Export | `download_assets` on the remote server; code references; Code Connect where available |
+| Export | the asset export tool on the remote server; code references; Code Connect where available |
 
 ## Read the system
 
@@ -39,7 +39,7 @@ returned id as `sessionId` in later calls for the same task.
 | `get_design_context(fileKey, nodeId)` | Primary read for a node: reference code, variable bindings, screenshot. Best for "what is this and which tokens does it use." |
 | `get_variable_defs(fileKey, nodeId)` | Variables used by that node, not the file's full inventory. |
 | `get_libraries(fileKey)`, `search_design_system(fileKey, queries)` | Libraries on the file, and components, variables, and styles by name. Remote only. Search here before declaring a gap. |
-| `get_screenshot(fileKey, nodeId, maxDimension)` | Visual render, often a short-lived URL to download. Raise `maxDimension` for fine detail. |
+| `get_screenshot(fileKey, nodeId, maxDimension)` | Visual render, often returned as a short-lived URL. Raise `maxDimension` for fine detail. |
 
 From a URL `.../design/:fileKey/:name?node-id=1-2`, take `fileKey` and `nodeId` `1:2`. For a branch URL
 (`/design/:fileKey/branch/:branchKey/:name`), pass `branchKey` as the `fileKey`; the other key opens the parent

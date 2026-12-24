@@ -32,7 +32,7 @@ compliance:
 capabilities:                    # last session check — re-verify each session (adaptation.md)
   checked: <YYYY-MM-DD, model / runtime>
   connected: []                  # e.g. [figma-mcp, linear-mcp, browser]
-  model: []                      # e.g. [vision, parallel-subagents, web-search, run-code]
+  model: []                      # e.g. [vision, parallel-work, web-search, render-code]
   fallbacks: []                  # e.g. ["no analytics: metrics spec only, no results"]
 
 artifacts_dir: docs/design/      # INDEX, LEARNINGS, artifacts, design-system/ live here; this file stays at docs/design/PROJECT.md

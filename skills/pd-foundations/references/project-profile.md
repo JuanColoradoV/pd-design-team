@@ -49,7 +49,7 @@ on the profile. It proceeds with these defaults and lists them under **Assumptio
 ## Capabilities
 
 `capabilities` records the last session check (`adaptation.md`): which tool connections were live, what
-the model could do (vision, parallel subagents, web search, rendering), and which fallbacks were used. It
+the model could do (vision, parallel work, web search, rendering), and which fallbacks were used. It
 is a starting point, not a guarantee — connections change, so re-check at the start of each effort.
 
 ## Keeping it current

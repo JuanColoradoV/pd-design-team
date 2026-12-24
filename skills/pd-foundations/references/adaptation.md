@@ -18,7 +18,7 @@ browsers or renderers, diagram tools, and web search are present.
 | Capability | Why it matters | If missing |
 |------------|----------------|------------|
 | Vision (read images) | Visual inspection: clipping, overlap, icon shapes, reading exported frames. Contrast does not need vision when resolved color values are available | Ask for inspect-panel values or exported specs; verify contrast numerically from tokens or computed styles; say visual checks weren't run |
-| Parallel subagents | Run writing ∥ visual concurrently | Run in sequence — same artifacts, same result |
+| Parallel work | Run writing ∥ visual concurrently | Run in sequence — same artifacts, same result |
 | Web search | Research sourcing rule, current standards | Label market claims as assumptions; say so |
 | Render or run code | Code mocks, computed-style checks, a11y scans | Ship the spec; mark rendered checks as not performed |
 | File write | Artifacts on disk | Return artifacts inline and ask the user to save them |
@@ -56,7 +56,7 @@ corrections by root cause, add or update learnings, and retire entries that turn
 apply (mark them `retired`, don't delete them).
 
 **Upstream.** If a learning isn't project-specific — the skill itself gave bad guidance — don't edit the
-installed skill files. Note it in the retro as a proposed improvement to the skill, so a maintainer can
+skill files in place. Note it in the retro as a proposed improvement to the skill, so a maintainer can
 fix it in the source and re-run the evals.
 
 ## 3. Model evaluation — adapt to new models

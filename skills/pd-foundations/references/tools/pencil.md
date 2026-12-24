@@ -24,7 +24,7 @@ Typical; verify in session.
 | Read system | yes | `execute` with `GetVariables()` and `Get(...)` |
 | Write canvas | yes | `execute` (`Insert`, `Copy`, `Update`, `Replace`, `Move`, `Delete`, `SetVariables`) |
 | Render/screenshot | yes | `TakeScreenshot` inside `execute`; `browser` can screenshot live pages |
-| Inspect bindings | yes | `Get` returns `$variable` references; `resolveVariables` returns computed values |
+| Inspect bindings | yes | `Get` returns variable references (names with a dollar-sign prefix); `resolveVariables` returns computed values |
 | Prototype | not documented | treat as unavailable |
 | Export | yes | `Export` to PNG, JPEG, WEBP, PDF, SVG, or HTML (Tailwind or CSS) |
 
@@ -47,7 +47,7 @@ Variable names are the project's real names; reference them with a `$` prefix in
 
 - Pass the document's `uri` to target a `.pen` file (older versions used `filePath`; follow the schema).
   Do not modify a design file you were not asked to change.
-- Build with variables (`fill: "$text-primary"`), component instances (`type: "ref"` with `descendants`
+- Build with variables (a fill that names the `text-primary` variable, with its dollar-sign prefix), component instances (`type: "ref"` with `descendants`
   overrides), and flexbox-style layout (`fill_container`, `fit_content`) instead of hardcoded sizes.
   Name every node. Create variables with `SetVariables` only after reading existing ones, since a merge
   can overwrite.

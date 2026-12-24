@@ -49,7 +49,7 @@ pipeline targets the real acceptance criteria — don't infer requirements you c
   schedule the missing stage, or get the user's agreement to stated assumptions where the input is
   replaceable.
 - `design-system-ops` runs as a side loop, not in the critical path — triggered by flagged gaps.
-- If the runtime supports parallel subagents, use them for independent stages; otherwise run in
+- Independent stages can overlap when the session supports parallel work; otherwise do them in
   sequence. Correctness never depends on parallelism.
 
 ## Decision flow (when unsure)
@@ -85,7 +85,7 @@ digraph routing {
 }
 ```
 
-## The design-system growth hook
+## The design-system growth loop
 
 Whenever any specialist flags a gap (missing token/variant/component), the lead ensures it lands in
 `<artifacts_dir>/design-system/SYSTEM-BACKLOG.md` and notifies `pd-design-system-ops`. When the gap isn't blocking, the product work continues with the closest existing part (noted as a

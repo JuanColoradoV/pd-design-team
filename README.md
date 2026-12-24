@@ -28,7 +28,7 @@ There are notes for Figma, Pencil, Penpot, Sketch, Framer, and plain code. A des
 
 ## Privacy
 
-The plugin is text instructions. It has no server, no hooks, and no analytics of its own, so its author receives and keeps nothing.
+The plugin is text instructions. It has no server, no background processes, and no analytics of its own, so its author receives and keeps nothing.
 
 The skills ask Claude to read and write files in your project. If you have already connected other services, the skills can also use them:
 

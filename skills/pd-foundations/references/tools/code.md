@@ -9,7 +9,7 @@ never invent names.
 - Repo: token files (CSS custom properties, design-token JSON, `tailwind.config.*`, theme files),
   a component library directory, Storybook (`.storybook/`, `*.stories.*`).
 - Brief: a repo path or a deployed Storybook URL.
-- Tools: a shell and a browser tool, if present, to run and screenshot the app. No design MCP is needed.
+- Tools: whatever the session has to start the app, plus a browser tool to screenshot it. No design MCP is needed.
 
 ## Capabilities
 
@@ -54,15 +54,15 @@ Report findings in one table — `Screen | Issue type | Detail | Severity` (seve
 
 ### Render checks
 
-1. **Run it.** Start the app or Storybook with the project's own script (check `package.json`), and load
+1. **Run it.** Start the app or Storybook the way the project documents it, and load
    the screen or story for every state: default, loading, empty, error, partial, disabled, focus.
 2. **Screenshot** if a browser tool is available, at the project's key breakpoints. Without one, say the
    check was code-only.
 3. **Computed styles.** In the browser, confirm elements reference tokens, not literals: the computed
    color should trace to a `var(--...)` in the stylesheet. Search the changed files for raw hex values,
    raw px for spacing, and font-family strings that bypass the type roles.
-4. **Accessibility pass.** Tab through it for focus order and visible focus; run an automated checker
-   if installed; check contrast on the resolved values (`accessibility.md`).
+4. **Accessibility pass.** Tab through it for focus order and visible focus; use an automated checker
+   if the project has one; check contrast on the resolved values (`accessibility.md`).
 
 ## Export & handoff
 
